@@ -1,0 +1,2452 @@
+@import "../node_modules/@syncfusion/ej2-base/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-buttons/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-calendars/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-dropdowns/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-inputs/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-navigations/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-popups/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-splitbuttons/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-notifications/styles/material.css";
+/* this library not currently used in Client Portal /*
+/* @import "../node_modules/@syncfusion/ej2-react-grids/styles/material.css"; */
+@import "../node_modules/@syncfusion/ej2-lists/styles/material.css";
+@import "../node_modules/@syncfusion/ej2-pdfviewer/styles/material.css";
+
+/* custom code start*/
+#magnificationToolbarItems {
+  position: absolute;
+  bottom: 66px;
+  display: block;
+  width: auto;
+  transform: rotate(90deg);
+  right: 7.5px;
+  z-index: 1001;
+}
+
+#magnificationToolbar {
+  background: transparent;
+}
+
+.e-pv-zoom-out-sample {
+  /* transform: rotate(-90deg); */
+  background: transparent;
+}
+
+div#magnificationToolbar.e-toolbar .e-toolbar-items {
+  background: transparent;
+  padding: 2px 3px 2px 2px;
+}
+
+#magnificationToolbar.e-toolbar .e-tbar-btn {
+  border-radius: 50%;
+  min-height: 30px;
+  min-width: 30px;
+  border: 0.5px solid #c8c8c8;
+}
+
+#topToolbar {
+  top: 0px;
+  z-index: 1001;
+}
+
+.e-pv-current-page-number {
+  width: 46px;
+  height: 28px;
+  /* text-align: center; */
+  text-align: right;
+}
+
+.material .e-pv-current-page-number {
+  border-width: 1px;
+}
+
+.e-pv-icons {
+  font-family: "e-pv-icons";
+  font-style: normal;
+  font-variant: normal;
+  font-weight: normal;
+  line-height: 1;
+  text-transform: none;
+}
+
+.e-pdf-toolbar ::before {
+  font-family: "e-pv-icons";
+}
+
+.e-pv-icon-search::before {
+  font-family: "e-pv-icons";
+  font-size: 12px;
+}
+
+.e-pv-download-document-icon::before {
+  content: "\ed05";
+}
+
+.e-pv-print-document-icon::before {
+  content: "\ed08";
+}
+
+.e-pv-previous-page-navigation-icon::before {
+  content: "\ed01";
+}
+
+.e-pv-next-page-navigation-icon::before {
+  content: "\ed02";
+}
+
+.e-pv-back-page-navigation-icon {
+  transform: rotate(-90deg);
+}
+
+.e-pv-back-page-navigation-icon::before {
+  content: "\ed01";
+}
+
+.e-pv-zoom-out-sample::before {
+  content: "\ed03";
+}
+
+.e-pv-zoom-in-icon::before {
+  content: "\ed04";
+}
+
+.e-pv-fit-page::before {
+  content: "\ed12";
+}
+
+.e-pv-zoom-to {
+  font-size: small;
+  font-variant: small-caps;
+  font-weight: normal;
+  line-height: 1;
+  text-transform: none;
+}
+
+.e-pv-open-document-icon::before {
+  content: "\ed13";
+}
+
+.e-cut-icon::before {
+  content: "\e710";
+}
+
+.e-upload-1::before {
+  font-family: "e-icons";
+  content: "\e710";
+}
+
+/* hide the checkbox to save a signature */
+.e-checkbox-wrapper {
+  display: none;
+}
+
+/* hide the tab to upload a signature */
+#e-item-containerSignature_tab_2 {
+  display: none;
+}
+
+/*!Custom componenticons*/
+.e-grid .e-cancelfilter::before,
+.e-grid-menu .e-cancelfilter::before {
+  content: "\e920";
+}
+
+.e-grid .e-cancelsort::before,
+.e-grid-menu .e-cancelsort::before {
+  content: "\e666";
+}
+
+.e-grid .e-viewpdf::before,
+.e-grid-menu .e-viewpdf::before {
+  content: "\e70d";
+}
+
+/*! Grid layout */
+.e-disableuserselect {
+  user-select: none;
+}
+
+/* Color Deviation #76bc21 */
+.e-dropdownbase .e-list-item.e-active.e-hover {
+  color: #76bc21;
+}
+.e-float-input.e-input-group.e-ddl.e-control.e-icon-anim > .e-float-text,
+.e-float-input.e-input-focus.e-input-group.e-ddl.e-control.e-keyboard
+  > .e-float-text {
+  color: #76bc21;
+}
+
+.e-outline.e-input-group.e-input-focus:hover:not(.e-success):not(
+    .e-warning
+  ):not(.e-error):not(.e-disabled):not(.e-float-icon-left),
+.e-outline.e-input-group.e-input-focus.e-control-wrapper:hover:not(
+    .e-success
+  ):not(.e-warning):not(.e-error):not(.e-disabled):not(.e-float-icon-left),
+.e-outline.e-float-input.e-input-focus.e-control-wrapper:hover:not(
+    .e-success
+  ):not(.e-warning):not(.e-error):not(.e-disabled):not(.e-float-icon-left),
+.e-outline.e-float-input.e-input-focus:hover:not(.e-success):not(
+    .e-warning
+  ):not(.e-error):not(.e-disabled):not(.e-float-icon-left),
+.e-outline.e-input-group.e-input-focus.e-float-icon-left:not(.e-success):not(
+    .e-warning
+  ):not(.e-error):not(.e-disabled),
+.e-outline.e-input-group.e-input-focus.e-control-wrapper.e-float-icon-left:not(
+    .e-success
+  ):not(.e-warning):not(.e-error):not(.e-disabled),
+.e-outline.e-float-input.e-input-focus.e-float-icon-left:not(.e-success):not(
+    .e-warning
+  ):not(.e-error):not(.e-disabled),
+.e-outline.e-float-input.e-input-focus.e-control-wrapper.e-float-icon-left:not(
+    .e-success
+  ):not(.e-warning):not(.e-error):not(.e-disabled),
+.e-outline.e-float-input.e-input-focus:hover:not(.e-input-group):not(
+    .e-success
+  ):not(.e-warning):not(.e-error):not(.e-disabled),
+.e-outline.e-float-input.e-input-focus.e-control-wrapper:hover:not(
+    .e-input-group
+  ):not(.e-success):not(.e-warning):not(.e-error):not(.e-disabled),
+.e-outline.e-input-group.e-float-icon-left.e-input-focus:hover:not(
+    .e-success
+  ):not(.e-warning):not(.e-error),
+.e-outline.e-input-group.e-control-wrapper.e-float-icon-left.e-input-focus:hover:not(
+    .e-success
+  ):not(.e-warning):not(.e-error),
+.e-outline.e-input-group.e-input-focus:not(.e-success):not(.e-warning):not(
+    .e-error
+  ):not(.e-disabled),
+.e-outline.e-input-group.e-control-wrapper.e-input-focus:not(.e-success):not(
+    .e-warning
+  ):not(.e-error):not(.e-disabled),
+.e-outline.e-float-input.e-input-focus:not(.e-success):not(.e-warning):not(
+    .e-error
+  ):not(.e-disabled),
+.e-outline.e-float-input.e-control-wrapper.e-input-focus:not(.e-success):not(
+    .e-warning
+  ):not(.e-error):not(.e-disabled),
+.e-outline.e-input-group.e-float-icon-left.e-input-focus:not(.e-success):not(
+    .e-warning
+  ):not(.e-error):not(.e-disabled),
+.e-outline.e-input-group.e-control-wrapper.e-float-icon-left.e-input-focus:not(
+    .e-success
+  ):not(.e-warning):not(.e-error):not(.e-disabled) {
+  border-color: #76bc21;
+  box-shadow: inset 1px 1px #76bc21, inset -1px 0 #76bc21, inset 0 -1px #76bc21;
+}
+.e-outline.e-input-focus label.e-float-text::before,
+.e-outline.e-input-focus label.e-float-text::after,
+.e-outline.e-float-input.e-input-focus label.e-float-text::before,
+.e-outline.e-float-input.e-input-focus label.e-float-text::after,
+.e-outline.e-float-input.e-control-wrapper.e-input-focus
+  label.e-float-text::before,
+.e-outline.e-float-input.e-control-wrapper.e-input-focus
+  label.e-float-text::after {
+  border-top-color: #76bc21;
+}
+.e-outline.e-float-input.e-input-focus:not(.e-error):not(.e-success):not(
+    .e-warning
+  ):not(.e-disabled),
+.e-outline.e-float-input.e-input-focus:not(.e-error):not(.e-success):not(
+    .e-warning
+  ):not(.e-disabled):not(.e-float-icon-left),
+.e-outline.e-float-input.e-input-group.e-input-focus:not(.e-error):not(
+    .e-success
+  ):not(.e-warning):not(.e-disabled):not(.e-float-icon-left),
+.e-outline.e-float-input.e-input-group.e-input-focus:not(.e-error):not(
+    .e-success
+  ):not(.e-warning):not(.e-disabled),
+.e-outline.e-float-input.e-control-wrapper.e-input-focus:not(.e-error):not(
+    .e-success
+  ):not(.e-warning):not(.e-disabled):not(.e-float-icon-left),
+.e-outline.e-float-input.e-control-wrapper.e-input-focus:not(.e-error):not(
+    .e-success
+  ):not(.e-warning):not(.e-disabled),
+.e-outline.e-float-input.e-input-focus:hover:not(.e-error):not(.e-success):not(
+    .e-warning
+  ):not(.e-disabled),
+.e-outline.e-float-input.e-input-group.e-input-focus:hover:not(.e-error):not(
+    .e-success
+  ):not(.e-warning):not(.e-disabled),
+.e-outline.e-float-input.e-control-wrapper.e-input-focus:hover:not(
+    .e-error
+  ):not(.e-success):not(.e-warning):not(.e-disabled),
+.e-outline.e-float-input.e-input-focus:hover:not(.e-error):not(.e-success):not(
+    .e-warning
+  ):not(.e-disabled):not(.e-float-icon-left),
+.e-outline.e-float-input.e-input-group.e-input-focus:hover:not(.e-error):not(
+    .e-success
+  ):not(.e-warning):not(.e-disabled):not(.e-float-icon-left),
+.e-outline.e-float-input.e-control-wrapper.e-input-focus:hover:not(
+    .e-error
+  ):not(.e-success):not(.e-warning):not(.e-disabled):not(.e-float-icon-left) {
+  border-top-color: transparent;
+  box-shadow: inset 1px 0 #76bc21, inset -1px 0 #76bc21, inset 0 -1px #76bc21;
+}
+
+.e-float-input:not(.e-input-group) .e-float-line::before,
+.e-float-input:not(.e-input-group) .e-float-line::after,
+.e-float-input:not(.e-input-group) .e-float-line::before,
+.e-float-input:not(.e-input-group) .e-float-line::after,
+.e-float-input.e-control-wrapper:not(.e-input-group) .e-float-line::before,
+.e-float-input.e-control-wrapper:not(.e-input-group) .e-float-line::after,
+.e-float-input.e-control-wrapper:not(.e-input-group) .e-float-line::before,
+.e-float-input.e-control-wrapper:not(.e-input-group) .e-float-line::after {
+  background: #76bc21;
+}
+
+input.e-input::selection,
+textarea.e-input::selection,
+.e-input-group input.e-input::selection,
+.e-input-group.e-control-wrapper input.e-input::selection,
+.e-float-input input::selection,
+.e-float-input.e-control-wrapper input::selection,
+.e-input-group textarea.e-input::selection,
+.e-input-group.e-control-wrapper textarea.e-input::selection,
+.e-float-input textarea::selection,
+.e-float-input.e-control-wrapper textarea::selection {
+  background: #76bc21;
+  color: #fff;
+}
+
+.e-float-input.e-small textarea::selection,
+.e-float-input textarea::selection {
+  background: #76bc21;
+  color: #fff;
+}
+
+.e-input-group:not(.e-float-icon-left):not(.e-float-input)::before,
+.e-input-group:not(.e-float-icon-left):not(.e-float-input)::after,
+.e-input-group.e-float-icon-left:not(.e-float-input) .e-input-in-wrap::before,
+.e-input-group.e-float-icon-left:not(.e-float-input) .e-input-in-wrap::after,
+.e-input-group.e-control-wrapper:not(.e-float-icon-left):not(
+    .e-float-input
+  )::before,
+.e-input-group.e-control-wrapper:not(.e-float-icon-left):not(
+    .e-float-input
+  )::after,
+.e-input-group.e-control-wrapper.e-float-icon-left:not(.e-float-input)
+  .e-input-in-wrap::before,
+.e-input-group.e-control-wrapper.e-float-icon-left:not(.e-float-input)
+  .e-input-in-wrap::after {
+  background: #76bc21;
+}
+.e-float-input.e-input-group:not(.e-float-icon-left) .e-float-line::before,
+.e-float-input.e-input-group:not(.e-float-icon-left) .e-float-line::after,
+.e-float-input.e-input-group.e-float-icon-left
+  .e-input-in-wrap
+  .e-float-line::before,
+.e-float-input.e-input-group.e-float-icon-left
+  .e-input-in-wrap
+  .e-float-line::after,
+.e-float-input.e-control-wrapper.e-input-group:not(.e-float-icon-left)
+  .e-float-line::before,
+.e-float-input.e-control-wrapper.e-input-group:not(.e-float-icon-left)
+  .e-float-line::after,
+.e-float-input.e-control-wrapper.e-input-group.e-float-icon-left
+  .e-input-in-wrap
+  .e-float-line::before,
+.e-float-input.e-control-wrapper.e-input-group.e-float-icon-left
+  .e-input-in-wrap
+  .e-float-line::after {
+  background: #76bc21;
+}
+.e-input:focus:not(.e-success):not(.e-warning):not(.e-error),
+.e-float-input:not(.e-success):not(.e-warning):not(.e-error):not(.e-input-group)
+  input:focus,
+.e-float-input:not(.e-success):not(.e-warning):not(.e-error):not(.e-input-group)
+  textarea:focus,
+.e-float-input.e-control-wrapper:not(.e-success):not(.e-warning):not(
+    .e-error
+  ):not(.e-input-group)
+  input:focus,
+.e-float-input.e-control-wrapper:not(.e-success):not(.e-warning):not(
+    .e-error
+  ):not(.e-input-group)
+  textarea:focus,
+.e-float-input.e-input-focus:not(.e-success):not(.e-warning):not(.e-error):not(
+    .e-input-group
+  )
+  input,
+.e-float-input.e-control-wrapper.e-input-focus:not(.e-success):not(
+    .e-warning
+  ):not(.e-error):not(.e-input-group)
+  input {
+  border-color: #76bc21;
+}
+.e-float-input:not(.e-error) input:focus ~ label.e-float-text,
+.e-float-input.e-bigger:not(.e-error) input:focus ~ label.e-float-text,
+.e-bigger .e-float-input:not(.e-error) input:focus ~ label.e-float-text,
+.e-float-input.e-small:not(.e-error) input:focus ~ label.e-float-text,
+.e-small .e-float-input:not(.e-error) input:focus ~ label.e-float-text,
+.e-float-input:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-bigger:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-float-input:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-control-wrapper:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-control-wrapper.e-bigger:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-float-input.e-control-wrapper:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-small:not(.e-error) input[readonly]:focus ~ label.e-float-text,
+.e-small
+  .e-float-input:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-float-text.e-label-top,
+.e-float-input.e-small.e-bigger:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-float-input.e-small:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-control-wrapper.e-small:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-float-text,
+.e-small
+  .e-float-input.e-control-wrapper:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-float-text.e-label-top,
+.e-float-input.e-control-wrapper.e-small.e-bigger:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-float-input.e-control-wrapper.e-small:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-bigger.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-float-input.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-control-wrapper.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-control-wrapper.e-bigger.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-float-input.e-control-wrapper.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-small.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-float-text,
+.e-small
+  .e-float-input.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-float-text.e-label-top,
+.e-float-input.e-small.e-bigger.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-float-input.e-small.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-control-wrapper.e-small.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-float-text,
+.e-small
+  .e-float-input.e-control-wrapper.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-float-text.e-label-top,
+.e-float-input.e-control-wrapper.e-small.e-bigger.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-float-input.e-control-wrapper.e-small.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-float-input:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-bigger:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-float-input:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-control-wrapper:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-control-wrapper.e-bigger:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-float-input.e-control-wrapper:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-small:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-float-text,
+.e-small
+  .e-float-input:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-float-text.e-label-top,
+.e-float-input.e-small.e-bigger:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-float-input.e-small:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text
+  .e-float-input.e-control-wrapper.e-small:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-float-text,
+.e-small
+  .e-float-input.e-control-wrapper:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-float-text.e-label-top,
+.e-float-input.e-control-wrapper.e-small.e-bigger:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-float-input.e-control-wrapper.e-small:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-bigger.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-float-input.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-control-wrapper.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-control-wrapper.e-bigger.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-float-input.e-control-wrapper.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-small.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-float-text,
+.e-small
+  .e-float-input.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-float-text.e-label-top,
+.e-float-input.e-small.e-bigger.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-float-input.e-small.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text
+  .e-float-input.e-control-wrapper.e-small.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-float-text,
+.e-small
+  .e-float-input.e-control-wrapper.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-float-text.e-label-top,
+.e-float-input.e-control-wrapper.e-small.e-bigger.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-float-input.e-control-wrapper.e-small.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-float-input.e-small.e-bigger:not(.e-error) input:focus ~ label.e-float-text,
+.e-bigger .e-float-input.e-small:not(.e-error) input:focus ~ label.e-float-text,
+.e-float-input:not(.e-error) textarea:focus ~ label.e-float-text,
+.e-float-input.e-bigger:not(.e-error) textarea:focus ~ label.e-float-text,
+.e-bigger .e-float-input:not(.e-error) textarea:focus ~ label.e-float-text,
+.e-float-input.e-small:not(.e-error) textarea:focus ~ label.e-float-text,
+.e-small .e-float-input:not(.e-error) textarea:focus ~ label.e-float-text,
+.e-float-input.e-small.e-bigger:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-bigger
+  .e-float-input.e-small:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-float-input.e-control-wrapper:not(.e-error) input:focus ~ label.e-float-text,
+.e-float-input.e-control-wrapper.e-bigger:not(.e-error)
+  input:focus
+  ~ label.e-float-text,
+.e-bigger
+  .e-float-input.e-control-wrapper:not(.e-error)
+  input:focus
+  ~ label.e-float-text,
+.e-float-input.e-control-wrapper.e-small:not(.e-error)
+  input:focus
+  ~ label.e-float-text,
+.e-small
+  .e-float-input.e-control-wrapper:not(.e-error)
+  input:focus
+  ~ label.e-float-text,
+.e-float-input.e-control-wrapper.e-small.e-bigger:not(.e-error)
+  input:focus
+  ~ label.e-float-text,
+.e-bigger
+  .e-float-input.e-control-wrapper.e-small:not(.e-error)
+  input:focus
+  ~ label.e-float-text,
+.e-float-input.e-control-wrapper:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-float-input.e-control-wrapper.e-bigger:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-bigger
+  .e-float-input.e-control-wrapper:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-float-input.e-control-wrapper.e-small:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-small
+  .e-float-input.e-control-wrapper:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-float-input.e-control-wrapper.e-small.e-bigger:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-bigger
+  .e-float-input.e-control-wrapper.e-small:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-float-input.e-input-focus:not(.e-error) input ~ label.e-float-text,
+.e-float-input.e-bigger.e-input-focus:not(.e-error) input ~ label.e-float-text,
+.e-bigger .e-float-input.e-input-focus:not(.e-error) input ~ label.e-float-text,
+.e-float-input.e-small.e-input-focus:not(.e-error) input ~ label.e-float-text,
+.e-small .e-float-input.e-input-focus:not(.e-error) input ~ label.e-float-text,
+.e-float-input.e-small.e-bigger.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-bigger
+  .e-float-input.e-small.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-float-input.e-control-wrapper.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-float-input.e-control-wrapper.e-bigger.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-bigger
+  .e-float-input.e-control-wrapper.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-float-input.e-control-wrapper.e-small.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-small
+  .e-float-input.e-control-wrapper.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-float-input.e-control-wrapper.e-small.e-bigger.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-bigger
+  .e-float-input.e-control-wrapper.e-small.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text {
+  color: #76bc21;
+}
+
+.e-outline.e-input-group.e-input-focus:not(.e-success):not(.e-warning):not(
+    .e-error
+  ),
+.e-outline.e-input-group.e-control-wrapper.e-input-focus:not(.e-success):not(
+    .e-warning
+  ):not(.e-error) {
+  border-color: #76bc21;
+  box-shadow: inset 1px 1px #76bc21, inset -1px 0 #76bc21, inset 0 -1px #76bc21;
+}
+.e-outline.e-float-input.e-input-group.e-valid-input.e-input-focus
+  label.e-label-top,
+.e-outline.e-float-input.e-input-group.e-input-focus label.e-label-top,
+.e-outline.e-float-input.e-control-wrapper.e-input-group.e-valid-input.e-input-focus
+  label.e-label-top,
+.e-outline.e-float-input.e-control-wrapper.e-input-group.e-input-focus
+  label.e-label-top {
+  color: #76bc21;
+}
+
+.e-filled.e-float-input:not(.e-error) input:focus ~ label.e-float-text,
+.e-filled.e-float-input.e-bigger:not(.e-error) input:focus ~ label.e-float-text,
+.e-bigger
+  .e-filled.e-float-input:not(.e-error)
+  input:focus
+  ~ label.e-float-text,
+.e-filled.e-float-input.e-small:not(.e-error) input:focus ~ label.e-float-text,
+.e-small .e-filled.e-float-input:not(.e-error) input:focus ~ label.e-float-text,
+.e-filled.e-float-input.e-small.e-bigger:not(.e-error)
+  input:focus
+  ~ label.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-small:not(.e-error)
+  input:focus
+  ~ label.e-float-text,
+.e-filled.e-float-input:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-bigger:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-filled.e-float-input:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-control-wrapper:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-control-wrapper.e-bigger:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-control-wrapper:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-small:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-float-text,
+.e-small
+  .e-filled.e-float-input:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-float-text.e-label-top,
+.e-filled.e-float-input.e-small.e-bigger:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-small:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-control-wrapper.e-small:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-float-text,
+.e-small
+  .e-float-input.e-control-wrapper:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-float-text.e-label-top,
+.e-filled.e-float-input.e-control-wrapper.e-small.e-bigger:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-control-wrapper.e-small:not(.e-error)
+  input[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-bigger.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-control-wrapper.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-control-wrapper.e-bigger.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-control-wrapper.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-small.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-float-text,
+.e-small
+  .e-filled.e-float-input.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-float-text.e-label-top,
+.e-filled.e-float-input.e-small.e-bigger.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-small.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-control-wrapper.e-small.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-float-text,
+.e-small
+  .e-filled.e-float-input.e-control-wrapper.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-float-text.e-label-top,
+.e-filled.e-float-input.e-control-wrapper.e-small.e-bigger.e-input-focus:not(
+    .e-error
+  )
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-control-wrapper.e-small.e-input-focus:not(.e-error)
+  input[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-bigger:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-filled.e-float-input:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-control-wrapper:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-control-wrapper.e-bigger:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-control-wrapper:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-small:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-float-text,
+.e-small
+  .e-filled.e-float-input:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-float-text.e-label-top,
+.e-filled.e-float-input.e-small.e-bigger:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-small:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text
+  .e-filled.e-float-input.e-control-wrapper.e-small:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-float-text,
+.e-small
+  .e-filled.e-float-input.e-control-wrapper:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-float-text.e-label-top,
+.e-filled.e-float-input.e-control-wrapper.e-small.e-bigger:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-control-wrapper.e-small:not(.e-error)
+  textarea[readonly]:focus
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-bigger.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-control-wrapper.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-control-wrapper.e-bigger.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-control-wrapper.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input.e-small.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-float-text,
+.e-small
+  .e-filled.e-float-input.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-float-text.e-label-top,
+.e-filled.e-float-input.e-small.e-bigger.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-small.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text
+  .e-filled.e-float-input.e-control-wrapper.e-small.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-float-text,
+.e-small
+  .e-filled.e-float-input.e-control-wrapper.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-float-text.e-label-top,
+.e-filled.e-float-input.e-control-wrapper.e-small.e-bigger.e-input-focus:not(
+    .e-error
+  )
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-control-wrapper.e-small.e-input-focus:not(.e-error)
+  textarea[readonly]
+  ~ label.e-label-top.e-float-text,
+.e-filled.e-float-input:not(.e-error) textarea:focus ~ label.e-float-text,
+.e-filled.e-float-input.e-bigger:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-bigger
+  .e-filled.e-float-input:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-filled.e-float-input.e-small:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-small
+  .e-filled.e-float-input:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-filled.e-float-input.e-small.e-bigger:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-small:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-filled.e-float-input.e-control-wrapper:not(.e-error)
+  input:focus
+  ~ label.e-float-text,
+.e-filled.e-float-input.e-control-wrapper.e-bigger:not(.e-error)
+  input:focus
+  ~ label.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-control-wrapper:not(.e-error)
+  input:focus
+  ~ label.e-float-text,
+.e-filled.e-float-input.e-control-wrapper.e-small:not(.e-error)
+  input:focus
+  ~ label.e-float-text,
+.e-small
+  .e-filled.e-float-input.e-control-wrapper:not(.e-error)
+  input:focus
+  ~ label.e-float-text,
+.e-filled.e-float-input.e-control-wrapper.e-small.e-bigger:not(.e-error)
+  input:focus
+  ~ label.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-control-wrapper.e-small:not(.e-error)
+  input:focus
+  ~ label.e-float-text,
+.e-filled.e-float-input.e-control-wrapper:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-filled.e-float-input.e-control-wrapper.e-bigger:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-control-wrapper:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-filled.e-float-input.e-control-wrapper.e-small:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-small
+  .e-filled.e-float-input.e-control-wrapper:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-filled.e-float-input.e-control-wrapper.e-small.e-bigger:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-control-wrapper.e-small:not(.e-error)
+  textarea:focus
+  ~ label.e-float-text,
+.e-filled.e-float-input.e-input-focus:not(.e-error) input ~ label.e-float-text,
+.e-filled.e-float-input.e-bigger.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-filled.e-float-input.e-small.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-small
+  .e-filled.e-float-input.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-filled.e-float-input.e-small.e-bigger.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-small.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-filled.e-float-input.e-control-wrapper.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-filled.e-float-input.e-control-wrapper.e-bigger.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-control-wrapper.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-filled.e-float-input.e-control-wrapper.e-small.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-small
+  .e-filled.e-float-input.e-control-wrapper.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text,
+.e-filled.e-float-input.e-control-wrapper.e-small.e-bigger.e-input-focus:not(
+    .e-error
+  )
+  input
+  ~ label.e-float-text,
+.e-bigger
+  .e-filled.e-float-input.e-control-wrapper.e-small.e-input-focus:not(.e-error)
+  input
+  ~ label.e-float-text {
+  color: #76bc21;
+}
+
+.e-filled.e-input-group.e-float-icon-left:not(.e-float-input)::before,
+.e-filled.e-input-group.e-float-icon-left:not(.e-float-input)::after,
+.e-filled.e-input-group.e-control-wrapper.e-float-icon-left:not(
+    .e-float-input
+  )::before,
+.e-filled.e-input-group.e-control-wrapper.e-float-icon-left:not(
+    .e-float-input
+  )::after {
+  background: #76bc21;
+}
+.e-filled.e-float-input.e-input-group.e-float-icon-left .e-float-line::before,
+.e-filled.e-float-input.e-input-group.e-float-icon-left .e-float-line::after,
+.e-filled.e-float-input.e-control-wrapper.e-input-group.e-float-icon-left
+  .e-float-line::before,
+.e-filled.e-float-input.e-control-wrapper.e-input-group.e-float-icon-left
+  .e-float-line::after {
+  background: #76bc21;
+}
+
+.e-spinner-pane.e-spin-overlay .e-spinner-inner .e-spin-bootstrap {
+  fill: #76bc21;
+  stroke: #76bc21;
+}
+.e-spinner-pane .e-spinner-inner .e-spin-fabric .e-path-arc {
+  stroke: #76bc21;
+}
+.e-spinner-pane .e-spinner-inner .e-spin-high-contrast .e-path-arc {
+  stroke: #76bc21;
+}
+.e-spinner-pane .e-spinner-inner .e-spin-material {
+  stroke: #76bc21;
+}
+.e-spinner-pane .e-spinner-inner .e-spin-bootstrap4 {
+  stroke: #76bc21;
+}
+.e-spinner-pane .e-spinner-inner .e-spin-bootstrap {
+  fill: #76bc21;
+  stroke: #76bc21;
+}
+
+.e-dropdownbase .e-list-item.e-active,
+.e-dropdownbase .e-list-item.e-active.e-hover {
+  background-color: #eee;
+  border-color: #fff;
+  color: #76bc21;
+}
+.e-ddl.e-popup.e-multiselect-group .e-list-group-item.e-active,
+.e-ddl.e-popup.e-multiselect-group .e-list-group-item.e-active.e-hover {
+  background-color: #eee;
+  border-color: #fff;
+  color: #76bc21;
+}
+
+.e-badge.e-badge-secondary:not(.e-badge-ghost):not([href]),
+.e-badge.e-badge-secondary[href]:not(.e-badge-ghost) {
+  background-color: #76bc21;
+  color: #fff;
+}
+.e-badge.e-badge-ghost.e-badge-secondary {
+  background-color: transparent;
+  border: 1px solid #76bc21;
+  color: #76bc21;
+}
+
+.e-btn.e-primary,
+.e-css.e-btn.e-primary {
+  background-color: #76bc21;
+  border-color: transparent;
+  color: #fff;
+}
+.e-btn.e-flat.e-primary,
+.e-css.e-btn.e-flat.e-primary {
+  background-color: transparent;
+  border-color: transparent;
+  color: #76bc21;
+}
+.e-btn.e-flat.e-primary:hover,
+.e-css.e-btn.e-flat.e-primary:hover {
+  background-color: rgba(118, 188, 33, 0.04);
+  border-color: transparent;
+  color: #76bc21;
+}
+.e-btn.e-flat.e-primary:focus,
+.e-css.e-btn.e-flat.e-primary:focus {
+  background-color: rgba(118, 188, 33, 0.12);
+  border-color: transparent;
+  color: #76bc21;
+}
+.e-btn.e-flat.e-primary:active,
+.e-btn.e-flat.e-primary.e-active,
+.e-css.e-btn.e-flat.e-primary:active,
+.e-css.e-btn.e-flat.e-primary.e-active {
+  background-color: rgba(118, 188, 33, 0.24);
+  border-color: transparent;
+  color: #76bc21;
+}
+.e-btn.e-outline.e-primary,
+.e-css.e-btn.e-outline.e-primary {
+  background-color: transparent;
+  border-color: #76bc21;
+  color: #76bc21;
+}
+
+.e-calendar .e-content.e-year td.e-selected:hover span.e-day,
+.e-calendar .e-content.e-decade td.e-selected:hover span.e-day,
+.e-bigger.e-small .e-calendar .e-content.e-year td.e-selected:hover span.e-day,
+.e-bigger.e-small
+  .e-calendar
+  .e-content.e-decade
+  td.e-selected:hover
+  span.e-day {
+  background-color: #76bc21;
+}
+.e-calendar .e-content td.e-today span.e-day,
+.e-calendar .e-content td.e-focused-date.e-today span.e-day,
+.e-bigger.e-small .e-calendar .e-content td.e-today span.e-day,
+.e-bigger.e-small .e-calendar .e-content td.e-focused-date.e-today span.e-day {
+  background: none;
+  border: 1px solid #76bc21;
+  border-radius: 50%;
+  color: #76bc21;
+}
+.e-calendar .e-content td.e-focused-date.e-today span.e-day,
+.e-bigger.e-small .e-calendar .e-content td.e-focused-date.e-today span.e-day {
+  background: #eee;
+  border: 1px solid #76bc21;
+  color: #76bc21;
+}
+.e-calendar .e-content td.e-today:focus span.e-day,
+.e-calendar .e-content td.e-focused-date.e-today:focus span.e-day,
+.e-bigger.e-small .e-calendar .e-content td.e-today:focus span.e-day,
+.e-bigger.e-small
+  .e-calendar
+  .e-content
+  td.e-focused-date.e-today:focus
+  span.e-day {
+  background-color: #eee;
+  border: none;
+  border-radius: 50%;
+  color: #76bc21;
+}
+.e-calendar .e-content td.e-today:hover span.e-day,
+.e-calendar .e-content td.e-focused-date.e-today:hover span.e-day,
+.e-calendar .e-content td.e-focused-date.e-today:focus span.e-day,
+.e-bigger.e-small .e-calendar .e-content td.e-today:hover span.e-day,
+.e-bigger.e-small
+  .e-calendar
+  .e-content
+  td.e-focused-date.e-today:hover
+  span.e-day,
+.e-bigger.e-small
+  .e-calendar
+  .e-content
+  td.e-focused-date.e-today:focus
+  span.e-day {
+  background-color: #eee;
+  border: 1px solid #76bc21;
+  color: #76bc21;
+}
+.e-calendar .e-content td.e-today.e-selected span.e-day,
+.e-bigger.e-small .e-calendar .e-content td.e-today.e-selected span.e-day {
+  background-color: #76bc21;
+  border: 1px solid #76bc21;
+  box-shadow: inset 0 0 0 2px #fff;
+  color: #fff;
+}
+.e-bigger.e-small .e-calendar .e-content td.e-selected span.e-day {
+  background-color: #76bc21;
+  border: none;
+  border-radius: 50%;
+  color: #fff;
+}
+.e-calendar .e-content .e-footer,
+.e-bigger.e-small .e-calendar .e-content .e-footer {
+  color: #76bc21;
+}
+
+.e-card .e-card-actions .e-card-btn,
+.e-card .e-card-actions a {
+  background-color: #fff;
+  border: 0;
+  color: #76bc21;
+  outline: 0;
+}
+.e-card .e-card-actions .e-card-btn:hover,
+.e-card .e-card-actions a:hover {
+  background-color: rgba(0, 0, 0, 0.12);
+  border: 0;
+  color: #76bc21;
+}
+.e-card .e-card-actions .e-card-btn:focus,
+.e-card .e-card-actions a:focus {
+  background-color: rgba(0, 0, 0, 0.12);
+  border: 0;
+  color: #76bc21;
+}
+.e-card .e-card-actions .e-card-btn:active,
+.e-card .e-card-actions a:active {
+  background-color: rgba(0, 0, 0, 0.12);
+  border: 0;
+  color: #76bc21;
+}
+
+.e-checkbox-wrapper .e-frame.e-check,
+.e-css.e-checkbox-wrapper .e-frame.e-check {
+  background-color: #76bc21 !important;
+  border-color: transparent;
+  color: #fff;
+}
+.e-checkbox-wrapper .e-checkbox:focus + .e-frame.e-check,
+.e-css.e-checkbox-wrapper .e-checkbox:focus + .e-frame.e-check {
+  background-color: #76bc21 !important;
+  border-color: transparent;
+  box-shadow: none;
+  color: #fff;
+}
+.e-checkbox-wrapper:hover .e-frame.e-check,
+.e-css.e-checkbox-wrapper:hover .e-frame.e-check {
+  background-color: #76bc21 !important;
+  border-color: transparent;
+  color: #fff;
+}
+
+.e-chip-list.e-selection .e-chip.e-active {
+  background-color: #76bc21;
+  border-color: transparent;
+  color: #fff;
+}
+.e-chip-list.e-selection .e-chip.e-active.e-focused .e-chip-avatar {
+  background-color: #76bc21;
+  color: #fff;
+}
+.e-chip-list.e-selection .e-chip.e-active.e-outline {
+  background-color: #76bc21;
+  border-color: #76bc21;
+  color: #fff;
+}
+.e-chip-list.e-selection .e-chip.e-active.e-outline.e-focused .e-chip-avatar {
+  background-color: #76bc21;
+  color: #fff;
+}
+.e-chip-list.e-chip.e-primary,
+.e-chip-list .e-chip.e-primary {
+  background-color: #76bc21;
+  border-color: transparent;
+  color: #fff;
+}
+.e-chip-list.e-chip.e-primary.e-focused .e-chip-avatar,
+.e-chip-list .e-chip.e-primary.e-focused .e-chip-avatar {
+  background-color: #76bc21;
+  color: #fff;
+}
+.e-chip-list.e-chip.e-primary.e-focused.e-active .e-chip-avatar,
+.e-chip-list .e-chip.e-primary.e-focused.e-active .e-chip-avatar {
+  background-color: #76bc21;
+  color: #fff;
+}
+
+.e-chip-list.e-chip.e-primary.e-outline,
+.e-chip-list .e-chip.e-primary.e-outline {
+  background-color: transparent;
+  border-color: #76bc21;
+  color: #76bc21;
+}
+.e-chip-list.e-chip.e-primary.e-outline .e-chip-icon,
+.e-chip-list.e-chip.e-primary.e-outline .e-chip-delete,
+.e-chip-list .e-chip.e-primary.e-outline .e-chip-icon,
+.e-chip-list .e-chip.e-primary.e-outline .e-chip-delete {
+  color: #76bc21;
+}
+.e-chip-list.e-chip.e-primary.e-outline .e-chip-avatar,
+.e-chip-list .e-chip.e-primary.e-outline .e-chip-avatar {
+  background-color: #76bc21;
+  color: #fff;
+}
+.e-chip-list.e-chip.e-primary.e-outline:not(.e-active)
+  .e-chip-delete.e-dlt-btn:hover,
+.e-chip-list
+  .e-chip.e-primary.e-outline:not(.e-active)
+  .e-chip-delete.e-dlt-btn:hover {
+  color: #76bc21;
+}
+.e-chip-list.e-chip.e-primary.e-outline:hover,
+.e-chip-list .e-chip.e-primary.e-outline:hover {
+  background-color: rgba(118, 188, 33, 0.12);
+  border-color: #76bc21;
+  color: #76bc21;
+}
+.e-chip-list.e-chip.e-primary.e-outline:hover .e-chip-icon,
+.e-chip-list.e-chip.e-primary.e-outline:hover .e-chip-delete,
+.e-chip-list .e-chip.e-primary.e-outline:hover .e-chip-icon,
+.e-chip-list .e-chip.e-primary.e-outline:hover .e-chip-delete {
+  color: #76bc21;
+}
+.e-chip-list.e-chip.e-primary.e-outline:hover .e-chip-avatar,
+.e-chip-list .e-chip.e-primary.e-outline:hover .e-chip-avatar {
+  background-color: #76bc21;
+  color: #fff;
+}
+.e-chip-list.e-chip.e-primary.e-outline.e-focused,
+.e-chip-list .e-chip.e-primary.e-outline.e-focused {
+  background-color: #95dd3d;
+  border-color: transparent;
+  color: #fff;
+}
+.e-chip-list.e-chip.e-primary.e-outline.e-focused .e-chip-avatar,
+.e-chip-list .e-chip.e-primary.e-outline.e-focused .e-chip-avatar {
+  background-color: #76bc21;
+  color: #fff;
+}
+.e-chip-list.e-chip.e-primary.e-outline.e-focused.e-active .e-chip-avatar,
+.e-chip-list .e-chip.e-primary.e-outline.e-focused.e-active .e-chip-avatar {
+  background-color: #76bc21;
+  color: #fff;
+}
+
+.e-slider-tooltip.e-tooltip-wrap.e-popup {
+  background-color: #76bc21;
+  border: 0;
+  border-radius: 8px;
+  cursor: -webkit-grab;
+  cursor: grab;
+  opacity: 1;
+}
+.e-slider-tooltip.e-tooltip-wrap.e-popup .e-arrow-tip-inner {
+  color: #76bc21;
+}
+.e-slider-tooltip.e-tooltip-wrap.e-popup .e-arrow-tip-outer.e-tip-bottom {
+  border-top-color: #76bc21;
+}
+.e-slider-tooltip.e-tooltip-wrap.e-popup .e-arrow-tip-outer.e-tip-top {
+  border-bottom-color: #76bc21;
+}
+.e-slider-tooltip.e-tooltip-wrap.e-popup .e-arrow-tip-outer.e-tip-right {
+  border-left-color: #76bc21;
+}
+.e-slider-tooltip.e-tooltip-wrap.e-popup .e-arrow-tip-outer.e-tip-left {
+  border-right-color: #76bc21;
+}
+.e-slider-tooltip.e-tooltip-wrap.e-popup.e-tooltip-wrap.e-popup.e-material-default {
+  background-color: #76bc21;
+  border: 0;
+  border-bottom-left-radius: 50%;
+  border-bottom-right-radius: 0%;
+  border-top-left-radius: 50%;
+  border-top-right-radius: 50%;
+  cursor: -webkit-grab;
+  cursor: grab;
+  opacity: 1;
+}
+
+.e-control-wrapper.e-slider-container .e-slider .e-handle.e-tab-handle::after {
+  -ms-transform: scale(1);
+  -webkit-transform: scale(1);
+  background-color: #76bc21;
+  transform: scale(1);
+}
+.e-control-wrapper.e-slider-container .e-slider .e-range {
+  background-color: #76bc21;
+}
+.e-control-wrapper.e-slider-container .e-slider .e-handle {
+  background-color: #76bc21;
+  border-color: #76bc21;
+}
+.e-control-wrapper.e-slider-container.e-slider-hover .e-range {
+  background-color: #76bc21;
+}
+.e-control-wrapper.e-slider-container.e-slider-hover .e-handle {
+  border-color: #76bc21;
+}
+
+.e-datepicker .e-model-header {
+  background-color: #76bc21;
+  color: #fff;
+  cursor: default;
+  display: block;
+  padding: 10px 10px 10px 15px;
+}
+.e-date-wrapper span.e-input-group-icon.e-date-icon.e-icons.e-active {
+  color: #76bc21;
+}
+.e-date-wrapper span.e-input-group-icon.e-date-icon.e-icons.e-active {
+  color: #76bc21;
+}
+
+.e-radio:checked + label::before {
+  background-color: #fff;
+  border-color: #76bc21;
+}
+.e-radio:checked + label::after {
+  background-color: #76bc21;
+  color: #76bc21;
+}
+.e-radio:checked:focus + label::before {
+  border-color: #76bc21;
+}
+.e-radio:checked:focus + label::after {
+  background-color: #76bc21;
+}
+.e-radio:checked + label:hover::before {
+  border-color: #76bc21;
+}
+.e-radio:checked + label:hover::after {
+  background-color: #76bc21;
+}
+
+.e-switch-wrapper .e-switch-on,
+.e-css.e-switch-wrapper .e-switch-on {
+  background-color: #76bc21;
+  color: #fff;
+}
+.e-switch-wrapper .e-switch-handle.e-switch-active,
+.e-css.e-switch-wrapper .e-switch-handle.e-switch-active {
+  background-color: #76bc21;
+}
+.e-switch-wrapper:hover .e-switch-inner.e-switch-active .e-switch-on,
+.e-css.e-switch-wrapper:hover .e-switch-inner.e-switch-active .e-switch-on {
+  background-color: #76bc21;
+  color: #fff;
+}
+.e-switch-wrapper:hover .e-switch-handle.e-switch-active,
+.e-css.e-switch-wrapper:hover .e-switch-handle.e-switch-active {
+  background-color: #76bc21;
+}
+.e-switch-wrapper.e-rtl .e-switch-on,
+.e-css.e-switch-wrapper.e-rtl .e-switch-on {
+  background-color: #76bc21;
+}
+.e-switch-wrapper.e-rtl .e-switch-handle.e-switch-active,
+.e-css.e-switch-wrapper.e-rtl .e-switch-handle.e-switch-active {
+  background-color: #76bc21;
+}
+.e-switch-wrapper.e-rtl:hover .e-switch-inner.e-switch-active .e-switch-on,
+.e-css.e-switch-wrapper.e-rtl:hover
+  .e-switch-inner.e-switch-active
+  .e-switch-on {
+  background-color: #76bc21;
+}
+.e-switch-wrapper.e-rtl:hover .e-switch-handle.e-switch-active,
+.e-css.e-switch-wrapper.e-rtl:hover .e-switch-handle.e-switch-active {
+  background-color: #76bc21;
+}
+
+.e-listview .e-list-item.e-focused .e-checkbox-wrapper .e-frame.e-check,
+.e-listview .e-list-item.e-focused .e-css.e-checkbox-wrapper .e-frame.e-check {
+  background-color: #76bc21;
+  border-color: transparent;
+  color: #fff;
+}
+
+.e-date-range-wrapper .e-input-group-icon.e-icons.e-active {
+  color: #76bc21;
+}
+.e-date-range-wrapper.e-input-group:not(.e-disabled)
+  .e-input-group-icon.e-active:active {
+  color: #76bc21;
+}
+.e-daterangepicker.e-popup
+  .e-calendar
+  .e-content.e-month
+  .e-today.e-range-hover
+  span,
+.e-bigger.e-small
+  .e-daterangepicker.e-popup
+  .e-calendar
+  .e-content.e-month
+  .e-today.e-range-hover
+  span {
+  background-color: #eee;
+  border: 1px solid #76bc21;
+  color: #76bc21;
+}
+.e-daterangepicker.e-popup .e-calendar .e-range-hover.e-today:hover span.e-day,
+.e-daterangepicker.e-popup
+  .e-calendar
+  .e-range-hover.e-focused-date.e-today
+  span.e-day,
+.e-daterangepicker.e-popup
+  .e-calendar
+  .e-range-hover.e-start-date.e-selected.e-today
+  span.e-day,
+.e-daterangepicker.e-popup
+  .e-calendar
+  .e-range-hover.e-end-date.e-selected.e-today
+  span.e-day,
+.e-bigger.e-small
+  .e-daterangepicker.e-popup
+  .e-calendar
+  .e-range-hover.e-today:hover
+  span.e-day,
+.e-bigger.e-small
+  .e-daterangepicker.e-popup
+  .e-calendar
+  .e-range-hover.e-focused-date.e-today
+  span.e-day,
+.e-bigger.e-small
+  .e-daterangepicker.e-popup
+  .e-calendar
+  .e-range-hover.e-start-date.e-selected.e-today
+  span.e-day,
+.e-bigger.e-small
+  .e-daterangepicker.e-popup
+  .e-calendar
+  .e-range-hover.e-end-date.e-selected.e-today
+  span.e-day {
+  border: 1px solid #76bc21;
+}
+.e-daterangepicker.e-popup
+  .e-calendar
+  .e-range-hover.e-selected.e-today:hover
+  span.e-day,
+.e-bigger.e-small
+  .e-daterangepicker.e-popup
+  .e-calendar
+  .e-range-hover.e-selected.e-today:hover
+  span.e-day {
+  border: 1px solid #76bc21;
+}
+.e-daterangepicker.e-popup
+  .e-calendar
+  .e-end-date.e-selected.e-range-hover
+  span.e-day,
+.e-daterangepicker.e-popup
+  .e-calendar
+  .e-start-date.e-selected.e-range-hover
+  span.e-day,
+.e-bigger.e-small
+  .e-daterangepicker.e-popup
+  .e-calendar
+  .e-end-date.e-selected.e-range-hover
+  span.e-day,
+.e-bigger.e-small
+  .e-daterangepicker.e-popup
+  .e-calendar
+  .e-start-date.e-selected.e-range-hover
+  span.e-day {
+  background-color: #76bc21;
+  color: #fff;
+}
+.e-daterangepicker.e-popup
+  .e-calendar
+  .e-start-date.e-selected.e-range-hover.e-today
+  span.e-day,
+.e-bigger.e-small
+  .e-daterangepicker.e-popup
+  .e-calendar
+  .e-start-date.e-selected.e-range-hover.e-today
+  span.e-day {
+  background-color: #76bc21;
+  color: #fff;
+}
+.e-daterangepicker.e-popup .e-presets .e-list-item.e-active,
+.e-bigger.e-small .e-daterangepicker.e-popup .e-presets .e-list-item.e-active {
+  background-color: #fff;
+  color: #76bc21;
+}
+.e-datetime-wrapper .e-input-group-icon.e-icons.e-active {
+  color: #76bc21;
+}
+.e-datetime-wrapper.e-input-group:not(.e-disabled)
+  .e-input-group-icon.e-active:active {
+  color: #76bc21;
+}
+.e-datetimepicker.e-popup .e-list-parent.e-ul .e-list-item.e-active {
+  background-color: #eee;
+  color: #76bc21;
+}
+.e-datetimepicker.e-popup .e-list-parent.e-ul .e-list-item.e-active.e-hover {
+  background-color: #eee;
+  color: #76bc21;
+}
+
+.e-upload
+  .e-upload-files
+  .e-upload-file-list
+  .e-file-container
+  .e-progress-inner-wrap
+  .e-upload-progress-bar.e-upload-progress {
+  background: #76bc21;
+}
+
+.e-hscroll.e-scroll-device .e-scroll-nav.e-scroll-right-nav .e-nav-arrow {
+  color: #76bc21;
+}
+.e-vscroll.e-scroll-device .e-scroll-nav.e-scroll-right-nav .e-nav-arrow {
+  color: #76bc21;
+}
+
+.e-tab .e-tab-header .e-indicator {
+  background: #76bc21;
+}
+.e-tab .e-tab-header .e-toolbar-item.e-active .e-tab-wrap:hover .e-tab-text,
+.e-tab .e-tab-header .e-toolbar-item.e-active .e-tab-wrap:hover .e-tab-icon {
+  color: #76bc21;
+}
+.e-tab .e-tab-header .e-toolbar-item.e-active .e-tab-text,
+.e-tab .e-tab-header .e-toolbar-item.e-active .e-tab-icon {
+  color: #76bc21;
+}
+.e-tab .e-tab-header .e-toolbar-item.e-active.e-ileft .e-tab-icon,
+.e-tab .e-tab-header .e-toolbar-item.e-active.e-iright .e-tab-icon {
+  color: #76bc21;
+}
+.e-tab .e-tab-header .e-toolbar-item.e-active.e-ileft .e-tab-text,
+.e-tab .e-tab-header .e-toolbar-item.e-active.e-iright .e-tab-text {
+  color: #76bc21;
+}
+.e-tab.e-focused .e-tab-header .e-toolbar-item .e-tab-wrap:focus .e-tab-icon,
+.e-tab.e-focused .e-tab-header .e-toolbar-item .e-tab-wrap:focus .e-tab-text {
+  color: #76bc21;
+}
+.e-tab.e-fill .e-tab-header {
+  border-bottom: 2px Solid #76bc21;
+}
+.e-tab.e-fill .e-tab-header .e-toolbar-item.e-active .e-tab-wrap {
+  background: #76bc21;
+  border-radius: 0;
+}
+.e-tab.e-fill .e-tab-header.e-horizontal-bottom {
+  border-bottom: 0;
+  border-top: 2px Solid #76bc21;
+}
+.e-tab.e-fill .e-tab-header.e-vertical.e-vertical-left {
+  border-right: 2px Solid #76bc21;
+}
+.e-tab.e-fill .e-tab-header.e-vertical.e-vertical-right {
+  border-left: 2px Solid #76bc21;
+}
+.e-tab.e-fill.e-focused
+  .e-tab-header
+  .e-toolbar-item
+  .e-tab-wrap:focus
+  .e-tab-icon,
+.e-tab.e-fill.e-focused
+  .e-tab-header
+  .e-toolbar-item
+  .e-tab-wrap:focus
+  .e-tab-text,
+.e-tab.e-fill.e-focused
+  .e-tab-header
+  .e-toolbar-item
+  .e-tab-wrap:focus
+  .e-close-icon {
+  color: #76bc21;
+}
+.e-tab.e-background .e-tab-header .e-toolbar-item .e-close-icon:hover {
+  color: #76bc21;
+}
+.e-tab.e-background.e-accent .e-tab-header .e-indicator {
+  background: #76bc21;
+}
+
+.e-treeview .e-list-item.e-active > .e-text-content {
+  color: #76bc21;
+}
+.e-treeview .e-list-item.e-active > .e-text-content .e-list-text {
+  color: #76bc21;
+}
+.e-treeview .e-list-item.e-active.e-hover > .e-text-content {
+  color: #76bc21;
+}
+.e-treeview .e-list-item.e-active.e-hover > .e-text-content .e-list-text {
+  color: #76bc21;
+}
+.e-treeview .e-sibling {
+  background: #76bc21;
+}
+.e-treeview.e-drag-item .e-drop-count {
+  background-color: #76bc21;
+  border-color: #fff;
+  color: #fff;
+}
+.e-treeview.e-drag-item.e-rtl .e-sibling {
+  background: #76bc21;
+}
+
+.e-popup.e-multi-select-list-wrapper .e-list-item.e-active.e-item-focus {
+  background-color: #e0e0e0;
+  border: 1px solid transparent;
+  box-shadow: none;
+  color: #76bc21;
+}
+.e-popup.e-multi-select-list-wrapper.e-multiselect-group
+  .e-list-group-item.e-active.e-item-focus {
+  background-color: #e0e0e0;
+  border: 1px solid transparent;
+  box-shadow: none;
+  color: #76bc21;
+}
+
+.e-listbox-wrapper .e-placeholder,
+.e-listbox-container .e-placeholder {
+  background-color: #76bc21;
+  display: block;
+  height: 1px;
+}
+.e-listbox-wrapper.e-sortableclone .e-list-badge,
+.e-listbox-container.e-sortableclone .e-list-badge {
+  align-items: center;
+  background-color: #76bc21;
+  border: 1px solid #fff;
+  border-radius: 50%;
+  color: #fff;
+  display: flex;
+  font-size: 12px;
+  height: 22px;
+  justify-content: center;
+  position: absolute;
+  right: -10px;
+  top: -10px;
+  width: 22px;
+}
+.e-listbox-wrapper .e-list-item.e-focused .e-checkbox-wrapper .e-frame.e-check,
+.e-listbox-wrapper
+  .e-list-item.e-focused
+  .e-css.e-checkbox-wrapper
+  .e-frame.e-check,
+.e-listbox-container
+  .e-list-item.e-focused
+  .e-checkbox-wrapper
+  .e-frame.e-check,
+.e-listbox-container
+  .e-list-item.e-focused
+  .e-css.e-checkbox-wrapper
+  .e-frame.e-check {
+  background-color: #76bc21;
+  border-color: transparent;
+  color: #fff;
+}
+
+.e-splitter
+  .e-split-bar.e-split-bar-horizontal
+  .e-navigate-arrow:not(.e-icon-hidden)::before,
+.e-splitter
+  .e-split-bar.e-split-bar-horizontal
+  .e-navigate-arrow:not(.e-icon-hidden)::after {
+  background-color: #76bc21;
+  opacity: 0;
+  transition-duration: 0.3s;
+  transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.e-splitter .e-split-bar.e-split-bar-horizontal.e-split-bar-hover {
+  background: #76bc21;
+}
+.e-splitter
+  .e-split-bar.e-split-bar-horizontal.e-split-bar-hover
+  .e-resize-handler {
+  background: #fff;
+  color: #76bc21;
+}
+.e-splitter
+  .e-split-bar.e-split-bar-horizontal.e-split-bar-hover.e-split-bar-hover
+  .e-navigate-arrow::before,
+.e-splitter
+  .e-split-bar.e-split-bar-horizontal.e-split-bar-hover.e-split-bar-active
+  .e-navigate-arrow::before {
+  background-color: #76bc21;
+  opacity: 1;
+  transform: rotate(40deg);
+}
+.e-splitter
+  .e-split-bar.e-split-bar-horizontal.e-split-bar-hover.e-split-bar-hover
+  .e-navigate-arrow::after,
+.e-splitter
+  .e-split-bar.e-split-bar-horizontal.e-split-bar-hover.e-split-bar-active
+  .e-navigate-arrow::after {
+  background-color: #76bc21;
+  opacity: 1;
+  transform: rotate(-40deg);
+}
+.e-splitter
+  .e-split-bar.e-split-bar-horizontal.e-split-bar-hover
+  .e-navigate-arrow.e-arrow-right::before,
+.e-splitter
+  .e-split-bar.e-split-bar-horizontal.e-split-bar-active
+  .e-navigate-arrow.e-arrow-right::before {
+  background-color: #76bc21;
+  opacity: 1;
+  transform: rotate(-40deg);
+}
+.e-splitter
+  .e-split-bar.e-split-bar-horizontal.e-split-bar-hover
+  .e-navigate-arrow.e-arrow-right::after,
+.e-splitter
+  .e-split-bar.e-split-bar-horizontal.e-split-bar-active
+  .e-navigate-arrow.e-arrow-right::after {
+  background-color: #76bc21;
+  opacity: 1;
+  transform: rotate(40deg);
+}
+.e-splitter .e-split-bar.e-split-bar-horizontal.e-split-bar-active {
+  background: #76bc21;
+}
+.e-splitter
+  .e-split-bar.e-split-bar-horizontal.e-split-bar-active
+  .e-resize-handler {
+  background: #fff;
+  color: #76bc21;
+}
+.e-splitter .e-split-bar.e-split-bar-vertical.e-split-bar-hover {
+  background: #76bc21;
+}
+.e-splitter
+  .e-split-bar.e-split-bar-vertical.e-split-bar-hover
+  .e-resize-handler {
+  background: #fff;
+  color: #76bc21;
+}
+.e-splitter
+  .e-split-bar.e-split-bar-vertical.e-split-bar-hover
+  .e-navigate-arrow.e-arrow-up::before,
+.e-splitter
+  .e-split-bar.e-split-bar-vertical.e-split-bar-active
+  .e-navigate-arrow.e-arrow-up::before {
+  background-color: #76bc21;
+  opacity: 1;
+  transform: rotate(125deg);
+}
+.e-splitter
+  .e-split-bar.e-split-bar-vertical.e-split-bar-hover
+  .e-navigate-arrow.e-arrow-up::after,
+.e-splitter
+  .e-split-bar.e-split-bar-vertical.e-split-bar-active
+  .e-navigate-arrow.e-arrow-up::after {
+  background-color: #76bc21;
+  opacity: 1;
+  transform: rotate(50deg);
+}
+.e-splitter
+  .e-split-bar.e-split-bar-vertical.e-split-bar-hover
+  .e-navigate-arrow.e-arrow-down::before,
+.e-splitter
+  .e-split-bar.e-split-bar-vertical.e-split-bar-active
+  .e-navigate-arrow.e-arrow-down::before {
+  background-color: #76bc21;
+  opacity: 1;
+  transform: rotate(55deg);
+}
+.e-splitter
+  .e-split-bar.e-split-bar-vertical.e-split-bar-hover
+  .e-navigate-arrow.e-arrow-down::after,
+.e-splitter
+  .e-split-bar.e-split-bar-vertical.e-split-bar-active
+  .e-navigate-arrow.e-arrow-down::after {
+  background-color: #76bc21;
+  opacity: 1;
+  transform: rotate(125deg);
+}
+.e-splitter .e-split-bar.e-split-bar-vertical .e-navigate-arrow::before,
+.e-splitter .e-split-bar.e-split-bar-vertical .e-navigate-arrow::after {
+  background-color: #76bc21;
+  opacity: 0;
+  transition-duration: 0.3s;
+  transition-timing-function: cubic-bezier(0.25, 0.1, 0.25, 1);
+}
+.e-splitter .e-split-bar.e-split-bar-vertical.e-split-bar-active {
+  background: #76bc21;
+}
+.e-splitter
+  .e-split-bar.e-split-bar-vertical.e-split-bar-active
+  .e-resize-handler {
+  background: #fff;
+  color: #76bc21;
+}
+
+.e-pager .e-currentitem,
+.e-pager .e-currentitem:hover {
+  background: #76bc21;
+  color: #fff;
+  opacity: 1;
+}
+.e-excelfilter .e-filtered::before {
+  color: #76bc21;
+}
+.e-xlsel {
+  background-color: #76bc21;
+  border-color: #76bc21;
+}
+.e-grid .e-gridcontent .e-lastrow-dragborder,
+.e-grid.e-rtl .e-gridcontent .e-lastrow-dragborder {
+  bottom: 0;
+  background-color: #76bc21;
+  height: 2px;
+  position: absolute;
+  z-index: 10;
+}
+.e-grid .e-gridcontent tr.e-row:first-child .e-rowcell.e-dragborder,
+.e-grid .e-gridcontent .e-rowcell.e-dragborder,
+.e-grid .e-gridcontent .e-rowdragdrop.e-dragborder,
+.e-grid .e-gridheader tr.e-row:first-child .e-rowcell.e-dragborder,
+.e-grid .e-gridheader .e-rowcell.e-dragborder,
+.e-grid .e-gridheader .e-rowdragdrop.e-dragborder,
+.e-grid.e-rtl .e-gridcontent tr.e-row:first-child .e-rowcell.e-dragborder,
+.e-grid.e-rtl .e-gridcontent .e-rowcell.e-dragborder,
+.e-grid.e-rtl .e-gridcontent .e-rowdragdrop.e-dragborder,
+.e-grid.e-rtl .e-gridheader tr.e-row:first-child .e-rowcell.e-dragborder,
+.e-grid.e-rtl .e-gridheader .e-rowcell.e-dragborder,
+.e-grid.e-rtl .e-gridheader .e-rowdragdrop.e-dragborder {
+  box-shadow: 0 2px 0 0 #76bc21;
+  position: relative;
+  z-index: 5;
+}
+.e-grid .e-autofill {
+  background-color: #76bc21;
+}
+.e-grid .e-xlsel {
+  border-color: #76bc21;
+  z-index: 1;
+}
+.e-grid .e-xlselaf {
+  background-color: #76bc21;
+  border-color: #76bc21;
+  position: absolute;
+}
+.e-grid .e-gridcontent tr.e-row:first-child .e-rowcell.e-dragborder,
+.e-grid .e-gridcontent .e-rowcell.e-dragborder,
+.e-grid .e-gridcontent .e-rowdragdrop.e-dragborder,
+.e-grid .e-gridheader thead tr th.e-firstrowdragborder,
+.e-grid.e-rtl .e-gridcontent tr.e-row:first-child .e-rowcell.e-dragborder,
+.e-grid.e-rtl .e-gridcontent .e-rowcell.e-dragborder,
+.e-grid.e-rtl .e-gridcontent .e-rowdragdrop.e-dragborder {
+  box-shadow: 0 2px 0 0 #76bc21;
+  position: relative;
+  z-index: 5;
+}
+.e-grid .e-frozenhdrcont .e-headercontent > .e-table,
+.e-grid .e-frozenhdrcont .e-frozenheader > .e-table,
+.e-grid .e-frozenhdrcont .e-movableheader > .e-table,
+.e-grid .e-frozenhdrcont .e-headercontent .e-virtualtable > .e-table {
+  border-bottom-color: #76bc21;
+}
+.e-grid .e-frozenheader > .e-table,
+.e-grid .e-frozencontent > .e-table,
+.e-grid .e-frozencontent .e-virtualtable > .e-table,
+.e-grid .e-frozenheader .e-virtualtable > .e-table {
+  border-right-color: #76bc21;
+}
+.e-grid .e-frozenheader.e-frozen-right-header > .e-table,
+.e-grid .e-frozencontent.e-frozen-right-content > .e-table {
+  border-left-color: #76bc21;
+}
+.e-grid.e-rtl .e-frozenheader > .e-table,
+.e-grid.e-rtl .e-frozencontent > .e-table,
+.e-grid.e-rtl .e-frozenheader .e-virtualtable > .e-table,
+.e-grid.e-rtl .e-frozencontent .e-virtualtable > .e-table {
+  border-left-color: #76bc21;
+}
+.e-grid.e-rtl .e-frozenheader.e-frozen-right-header > .e-table,
+.e-grid.e-rtl .e-frozencontent.e-frozen-right-content > .e-table {
+  border-right-color: #76bc21;
+}
+.e-grid .e-filtered::before {
+  color: #76bc21;
+}
+.e-grid .e-row .e-dragstartrow::before,
+.e-grid .e-row .e-selectionbackground .e-dragstartrow::before {
+  color: #76bc21;
+}
+
+.e-dropitemscount {
+  background-color: #76bc21;
+  color: #fff;
+}
+.e-progress-btn.e-primary.e-flat .e-spinner-pane .e-spinner-inner svg,
+.e-progress-btn.e-primary.e-outline.e-flat:hover
+  .e-spinner-pane
+  .e-spinner-inner
+  svg,
+.e-progress-btn.e-primary.e-outline.e-flat:focus
+  .e-spinner-pane
+  .e-spinner-inner
+  svg {
+  fill: #76bc21;
+  stroke: #76bc21;
+}
+.e-progress-btn.e-primary.e-flat
+  .e-spinner-pane
+  .e-spinner-inner
+  svg
+  .e-path-circle,
+.e-progress-btn.e-primary.e-outline.e-flat:hover
+  .e-spinner-pane
+  .e-spinner-inner
+  svg
+  .e-path-circle,
+.e-progress-btn.e-primary.e-outline.e-flat:focus
+  .e-spinner-pane
+  .e-spinner-inner
+  svg
+  .e-path-circle {
+  stroke: #76bc21;
+}
+.e-progress-btn.e-primary.e-flat
+  .e-spinner-pane
+  .e-spinner-inner
+  svg
+  .e-path-arc,
+.e-progress-btn.e-primary.e-outline.e-flat:hover
+  .e-spinner-pane
+  .e-spinner-inner
+  svg
+  .e-path-arc,
+.e-progress-btn.e-primary.e-outline.e-flat:focus
+  .e-spinner-pane
+  .e-spinner-inner
+  svg
+  .e-path-arc {
+  stroke: #76bc21;
+}
+.e-progress-btn.e-outline.e-primary .e-spinner-pane .e-spinner-inner svg {
+  fill: #76bc21;
+  stroke: #76bc21;
+}
+.e-progress-btn.e-outline.e-primary
+  .e-spinner-pane
+  .e-spinner-inner
+  svg
+  .e-path-circle {
+  stroke: #76bc21;
+}
+.e-progress-btn.e-outline.e-primary
+  .e-spinner-pane
+  .e-spinner-inner
+  svg
+  .e-path-arc {
+  stroke: #76bc21;
+}
+
+.e-toast-container .e-toast .e-toast-progress {
+  background-color: #76bc21;
+}
+.e-pv-zoom-drop-down.e-popup.e-popup-open
+  .e-dropdownbase
+  .e-list-item.e-active
+  .e-pv-prop-dropdown.e-popup.e-popup-open
+  .e-dropdownbase
+  .e-list-item.e-active {
+  color: #76bc21;
+}
+
+.e-time-wrapper .e-input-group-icon.e-icons.e-active {
+  color: #76bc21;
+}
+.e-time-wrapper.e-input-group:not(.e-disabled)
+  .e-input-group-icon.e-active:active {
+  color: #76bc21;
+}
+.e-timepicker.e-popup .e-list-parent.e-ul .e-list-item.e-active {
+  background-color: #eee;
+  color: #76bc21;
+}
+.e-timepicker.e-popup .e-list-parent.e-ul .e-list-item.e-active.e-hover {
+  background-color: #eee;
+  color: #76bc21;
+}
+
+.e-schedule .e-schedule-toolbar .e-active-view .e-icons {
+  color: #76bc21;
+}
+.e-schedule .e-timeline-year-view .e-date-header-wrap table td.e-current-day {
+  color: #76bc21;
+}
+.e-schedule .e-timeline-year-view .e-work-cells.e-current-day .e-date-header {
+  background-color: #76bc21;
+  border-radius: 50%;
+  color: #fff;
+  margin: 2px;
+  width: 20px;
+}
+.e-schedule .e-timeline-year-view .e-month-header.e-current-day {
+  color: #76bc21;
+}
+.e-schedule .e-agenda-view .e-day-date-header.e-current-day {
+  color: #76bc21;
+}
+.e-more-popup-wrapper .e-more-event-date-header .e-current-date {
+  color: #76bc21;
+}
+.e-schedule .e-vertical-view .e-header-cells.e-current-day {
+  color: #76bc21;
+}
+.e-schedule .e-vertical-view .e-all-day-cells.e-current-day {
+  color: #76bc21;
+}
+.e-schedule .e-vertical-view .e-current-time {
+  color: #76bc21;
+}
+.e-schedule .e-vertical-view .e-current-timeline {
+  border-top: 1px solid #76bc21;
+}
+.e-schedule .e-vertical-view .e-previous-timeline {
+  border-top: 1px dotted #76bc21;
+}
+.e-schedule .e-month-agenda-view .e-date-header-wrap table td.e-current-day {
+  color: #76bc21;
+}
+.e-schedule .e-month-agenda-view .e-current-date .e-date-header {
+  background-color: #76bc21;
+  border-radius: 50%;
+  color: #fff;
+  width: 20px;
+}
+.e-schedule .e-timeline-view .e-date-header-wrap table td.e-current-day,
+.e-schedule .e-timeline-month-view .e-date-header-wrap table td.e-current-day {
+  color: #76bc21;
+}
+.e-schedule .e-timeline-view .e-current-time {
+  color: #76bc21;
+  font-size: 11px;
+}
+.e-schedule .e-timeline-view .e-current-timeline {
+  border-left: 1px solid #76bc21;
+}
+
+/* Color Deviation #1c355e */
+.e-badge.e-badge-primary:not(.e-badge-ghost):not([href]),
+.e-badge.e-badge-primary[href]:not(.e-badge-ghost) {
+  background-color: #1c355e;
+  color: #fff;
+}
+.e-badge.e-badge-ghost.e-badge-primary {
+  background-color: transparent;
+  border: 1px solid #1c355e;
+  color: #1c355e;
+}
+
+.e-dashboardlayout.e-control .e-panel:active {
+  border: 1px #1c355e solid;
+}
+.e-dashboardlayout.e-control .e-holder {
+  background: rgba(28, 53, 94, 0.2);
+  border: 1px #1c355e dotted;
+  border-radius: 2px;
+  position: absolute;
+  border-radius: 2px;
+}
+
+.e-bigger .e-daterangepicker.e-popup .e-range-header .e-start-end .e-start-btn,
+.e-bigger .e-daterangepicker.e-popup .e-range-header .e-start-end .e-end-btn,
+*.e-bigger.e-daterangepicker.e-popup .e-range-header .e-start-end .e-start-btn,
+*.e-bigger.e-daterangepicker.e-popup .e-range-header .e-start-end .e-end-btn,
+*.e-device.e-daterangepicker.e-popup .e-range-header .e-start-end .e-start-btn,
+*.e-device.e-daterangepicker.e-popup .e-range-header .e-start-end .e-end-btn {
+  border: 1px solid #1c355e;
+  box-shadow: none;
+  font-size: 14px;
+  font-weight: 500;
+  height: 36px;
+  line-height: 34px;
+  max-width: 116px;
+  overflow: hidden;
+  padding: 1px 6px;
+  text-overflow: ellipsis;
+  width: 50%;
+}
+.e-bigger
+  .e-daterangepicker.e-rtl.e-popup
+  .e-range-header
+  .e-start-end
+  .e-end-btn,
+*.e-bigger.e-daterangepicker.e-rtl.e-popup
+  .e-range-header
+  .e-start-end
+  .e-end-btn,
+*.e-device.e-daterangepicker.e-rtl.e-popup
+  .e-range-header
+  .e-start-end
+  .e-end-btn {
+  border: 1px solid #1c355e;
+  border-radius: 2px 0 0 2px;
+  border-right: 0;
+}
+.e-bigger .e-daterangepicker .e-start-btn.e-active,
+.e-bigger .e-daterangepicker .e-start-btn.e-active:active,
+.e-bigger .e-daterangepicker .e-end-btn.e-active,
+.e-bigger .e-daterangepicker .e-end-btn.e-active:active:not([disabled]),
+.e-bigger .e-daterangepicker .e-start-btn.e-active:hover,
+.e-bigger .e-daterangepicker .e-end-btn.e-active:hover,
+*.e-bigger.e-daterangepicker .e-start-btn.e-active,
+*.e-bigger.e-daterangepicker .e-start-btn.e-active:active,
+*.e-bigger.e-daterangepicker .e-end-btn.e-active,
+*.e-bigger.e-daterangepicker .e-end-btn.e-active:active:not([disabled]),
+*.e-bigger.e-daterangepicker .e-start-btn.e-active:hover,
+*.e-bigger.e-daterangepicker .e-end-btn.e-active:hover,
+*.e-device.e-daterangepicker .e-start-btn.e-active,
+*.e-device.e-daterangepicker .e-start-btn.e-active:active,
+*.e-device.e-daterangepicker .e-end-btn.e-active,
+*.e-device.e-daterangepicker .e-end-btn.e-active:active:not([disabled]),
+*.e-device.e-daterangepicker .e-start-btn.e-active:hover,
+*.e-device.e-daterangepicker .e-end-btn.e-active:hover {
+  background: #1c355e;
+  color: #fff;
+}
+
+.e-tab.e-background .e-tab-header {
+  background: #1c355e;
+  border: 0;
+}
+.e-tab.e-background .e-tab-header .e-toolbar-items {
+  background: #1c355e;
+}
+.e-tab.e-background .e-tab-header .e-toolbar-item .e-tab-wrap {
+  background: #1c355e;
+}
+.e-tab.e-background .e-tab-header .e-toolbar-item.e-active .e-tab-wrap {
+  background: #1c355e;
+  border-radius: 0;
+}
+.e-tab.e-background .e-tab-header .e-toolbar-pop .e-toolbar-item {
+  background: #1c355e;
+}
+.e-tab.e-background.e-disable
+  .e-tab-header
+  .e-toolbar-item.e-active
+  .e-tab-wrap:focus {
+  background: #1c355e;
+  color: rgba(255, 255, 255, 0.38);
+}
+
+.e-multi-select-wrapper .e-chips.e-mob-chip.e-chip-selected .e-chipcontent {
+  background-color: #1c355e;
+  color: #fff;
+  padding: 12px 4px 11px 0;
+}
+.e-multi-select-wrapper .e-chips.e-mob-chip.e-chip-selected {
+  background-color: #1c355e;
+  border-radius: 2px;
+  color: #fff;
+  height: 40px;
+  line-height: 40px;
+}
+.e-multiselect.e-filled
+  .e-multi-select-wrapper.e-mob-wrapper
+  .e-chips.e-mob-chip.e-chip-selected,
+.e-multiselect.e-outline
+  .e-multi-select-wrapper
+  .e-chips.e-mob-chip.e-chip-selected {
+  background-color: #1c355e;
+  border-radius: 4px;
+  box-sizing: border-box;
+  color: #fff;
+  height: 40px;
+  line-height: 40px;
+  margin-left: 0;
+  margin-right: 0;
+  width: 100%;
+}
+
+.e-grid .e-groupheadercell {
+  background-color: #1c355e;
+  border-color: #e0e0e0;
+  border-radius: 12px;
+  color: #fff;
+}
+.e-grid .e-groupheadercell:hover {
+  background-color: #1c355e;
+  border-color: #000;
+}
+
+.e-schedule .e-new-event {
+  background-color: #1c355e;
+  border: 1px solid #fff;
+  border-radius: 5px;
+  height: 100%;
+  opacity: 0.9;
+  position: relative;
+  width: 100%;
+  z-index: 1;
+}
+.e-schedule .e-vertical-view.e-timescale-disable .e-appointment {
+  background: #1c355e;
+  border: 1px solid #6991d2;
+  border-radius: 2px;
+  color: #fff;
+  display: flex;
+  height: 54px;
+  margin-bottom: 2px;
+  overflow: hidden;
+  position: absolute;
+}
+.e-schedule .e-vertical-view .e-all-day-appointment-wrapper .e-appointment {
+  background: #1c355e;
+  border: 1px solid #6991d2;
+  border-radius: 2px;
+  color: #fff;
+  display: flex;
+  height: 22px;
+  overflow: hidden;
+  position: absolute;
+}
+.e-schedule .e-vertical-view .e-day-wrapper .e-appointment {
+  background: #1c355e;
+  border: 1px solid #6991d2;
+  border-radius: 2px;
+  color: #fff;
+  overflow: hidden;
+  position: absolute;
+}
+.e-schedule .e-month-view .e-appointment {
+  background: #1c355e;
+  border: 1px solid #6991d2;
+  border-radius: 2px;
+  color: #fff;
+  cursor: default;
+  display: flex;
+  height: 22px;
+  overflow: hidden;
+  position: absolute;
+}
+.e-schedule
+  .e-year-view
+  .e-calendar-wrapper
+  .e-month-calendar.e-calendar
+  .e-appointment {
+  background-color: #1c355e;
+  border-radius: 50%;
+  height: 5px;
+  margin-left: 13px;
+  margin-top: -6px;
+  position: absolute;
+  width: 5px;
+}
+.e-schedule .e-timeline-year-view .e-event-table .e-appointment {
+  background: #1c355e;
+  border: 1px solid #6991d2;
+  border-radius: 2px;
+  color: #fff;
+  cursor: default;
+  display: flex;
+  height: 22px;
+  overflow: hidden;
+  position: absolute;
+}
+.e-schedule .e-timeline-month-view .e-appointment {
+  background: #1c355e;
+  border: 1px solid #6991d2;
+  border-radius: 2px;
+  color: #fff;
+  cursor: default;
+  display: flex;
+  height: 38px;
+  overflow: hidden;
+  position: absolute;
+}
+.e-schedule .e-month-agenda-view .e-appointment {
+  border-left: 3px solid #1c355e;
+  border-right: 0;
+  cursor: default;
+  padding: 0 8px;
+}
+.e-schedule .e-month-agenda-view .e-appointment-indicator {
+  background: #1c355e;
+  border-radius: 50%;
+  height: 6px;
+  left: 0;
+  margin: 1px auto;
+  width: 6px;
+}
+.e-schedule.e-rtl .e-month-agenda-view .e-appointment {
+  border-left: 0;
+  border-right: 3px solid #1c355e;
+}
+.e-schedule .e-agenda-view .e-month-header {
+  background: #1c355e;
+  height: 100px;
+  padding-top: 12px;
+  vertical-align: top;
+}
+.e-schedule .e-agenda-view .e-appointment {
+  border-left: 3px solid #1c355e;
+  border-right: 0;
+  cursor: default;
+  padding: 0 8px;
+}
+.e-schedule.e-rtl .e-agenda-view .e-appointment {
+  border-left: 0;
+  border-right: 3px solid #1c355e;
+}
+
+.e-quick-popup-wrapper .e-event-popup .e-popup-header {
+  background-color: #1c355e;
+}
+
+.e-appointment.e-schedule-event-clone {
+  background: #1c355e;
+  border-radius: 2px;
+  box-shadow: 0 6px 10px 0 rgba(0, 0, 0, 0.14), 0 1px 18px 0 rgba(0, 0, 0, 0.12),
+    0 3px 5px -1px rgba(0, 0, 0, 0.2);
+  color: #fff;
+  display: flex;
+  height: 38px;
+  width: 100px;
+  z-index: 9;
+}
+
+.e-more-popup-wrapper .e-appointment {
+  background: #1c355e;
+  border-radius: 2px;
+  color: #fff;
+  display: flex;
+  height: 22px;
+  line-height: 20px;
+  margin-bottom: 2px;
+  padding: 2px 0;
+  width: 100%;
+}
+
+@font-face {
+  font-family: "e-pv-icons";
+  font-style: normal;
+  font-weight: normal;
+  src: url(data:application/x-font-ttf;charset=utf-8;base64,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Y3VzdG9tLXRvb2xiYXJjdXN0b20tdG9vbGJhclZlcnNpb24gMS4wY3VzdG9tLXRvb2xiYXJGb250IGdlbmVyYXRlZCB1c2luZyBTeW5jZnVzaW9uIE1ldHJvIFN0dWRpb3d3dy5zeW5jZnVzaW9uLmNvbQAgAGMAdQBzAHQAbwBtAC0AdABvAG8AbABiAGEAcgBSAGUAZwB1AGwAYQByAGMAdQBzAHQAbwBtAC0AdABvAG8AbABiAGEAcgBjAHUAcwB0AG8AbQAtAHQAbwBvAGwAYgBhAHIAVgBlAHIAcwBpAG8AbgAgADEALgAwAGMAdQBzAHQAbwBtAC0AdABvAG8AbABiAGEAcgBGAG8AbgB0ACAAZwBlAG4AZQByAGEAdABlAGQAIAB1AHMAaQBuAGcAIABTAHkAbgBjAGYAdQBzAGkAbwBuACAATQBlAHQAcgBvACAAUwB0AHUAZABpAG8AdwB3AHcALgBzAHkAbgBjAGYAdQBzAGkAbwBuAC4AYwBvAG0AAAAAAgAAAAAAAAAKAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAOAQIBAwEEAQUBBgEHAQgBCQEKAQsBDAENAQ4BDwAIVG9wLWljb24LZG93bi1hcnJvdzIKUFZfWm9vbW91dAlQVl9ab29taW4LUFZfRG93bmxvYWQLUFZfQm9va21hcmsJUFZfU2VhcmNoCFBWX1ByaW50C1BWX1ByZXZpb3VzB1BWX05leHQIUFZfQ2xvc2UMUFZfRml0VG9QYWdlB1BWX09wZW4AAA==)
+    format("truetype");
+}
+
+@font-face {
+  font-family: "Material_toolbar";
+  src: url(data:application/x-font-ttf;charset=utf-8;base64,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)
+    format("truetype");
+  font-weight: normal;
+  font-style: normal;
+}
+
+.e-icons {
+  font-family: "e-icons";
+  font-style: normal;
+  font-variant: normal;
+  font-weight: normal;
+  line-height: 1;
+  /* speak: none; */
+  text-transform: none;
+}

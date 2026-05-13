@@ -1,0 +1,28 @@
+***** INITIAL DOWNLOAD SET UP *****
+
+1. Open Visual Studio Code
+
+2. Open the outer folder of the project "ClientFront"
+
+3. You should now see the files show up in VS Code
+
+4. Open a command terminal and run this command:
+
+	npm install (--legacy-peer-deps flag may be necessary)
+
+5. This command will install all the necessary packages onto your build.
+   A new folder will appear named "node_modules" which will hold these dependencies.
+   It will also create a file in your main directory called "package-lock.json"
+
+6. Once these packages are installed in the command terminal run this command:
+
+	npm start
+
+   To run in against the development environment run:
+
+   npm run dev
+   
+7. Set up Prettier
+   a. Install the extension in VS Code https://marketplace.visualstudio.com/items?itemName=esbenp.prettier-vscode
+   b. In VS Code Settings turn on Format On Save
+   c. In VS Code Settings select Prettier as the Default Formatter
