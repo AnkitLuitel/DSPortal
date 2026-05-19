@@ -18,10 +18,15 @@ module.exports = {
     filename: "bundle.js",
   },
   devServer: {
-    stats: "minimal",
-    overlay: true,
+    client: {
+      logging: "warn",
+      overlay: true,
+    },
+    devMiddleware: {
+      stats: "minimal",
+    },
     historyApiFallback: true,
-    disableHostCheck: true,
+    allowedHosts: "all",
   },
   plugins: [
     // new webpackBundleAnalyzer.BundleAnalyzerPlugin({ analyzerMode: "static" }),
@@ -70,7 +75,7 @@ module.exports = {
       {
         test: /\.(js|jsx)$/,
         exclude: /node_modules/,
-        loader: ["babel-loader"],
+        use: ["babel-loader"],
       },
       {
         test: /\.(less|css)$/,

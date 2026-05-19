@@ -39,8 +39,13 @@ module.exports = (env) => {
       filename: "bundle.js",
     },
     devServer: {
-      stats: "minimal",
-      overlay: true,
+      client: {
+        logging: "warn",
+        overlay: true,
+      },
+      devMiddleware: {
+        stats: "minimal",
+      },
       historyApiFallback: true,
     },
     plugins: [
@@ -56,7 +61,7 @@ module.exports = (env) => {
         {
           test: /\.(js|jsx)$/,
           exclude: /node_modules/,
-          loader: ["babel-loader"],
+          use: ["babel-loader"],
         },
         {
           test: /\.(less|css)$/,

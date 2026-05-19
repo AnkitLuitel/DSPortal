@@ -1,15 +1,13 @@
 /* eslint react/prop-types: 0 */
-import { Grid } from "@mui/material";
+import Grid from "@mui/material/Grid";
 import React, { Suspense } from "react";
 import { Route, Redirect } from "react-router-dom";
 import { ErrorBoundary } from "react-error-boundary";
 import ErrorFallback from "./ErrorBoundary";
 import { GridLoader } from "react-spinners";
 import Cookies from "universal-cookie";
-
 function PrivateRoute({ component: Component, suspense, ...rest }) {
   const cookies = new Cookies();
-
   return (
     <Route
       {...rest}
@@ -21,7 +19,9 @@ function PrivateRoute({ component: Component, suspense, ...rest }) {
             <Redirect
               to={{
                 pathname: "/account/login",
-                state: { from: props.location },
+                state: {
+                  from: props.location,
+                },
               }}
             />
           );
@@ -34,10 +34,15 @@ function PrivateRoute({ component: Component, suspense, ...rest }) {
                 fallback={
                   <Grid
                     container
-                    direction="row"
-                    alignItems="center"
-                    justifyContent="center"
-                    style={{ marginTop: 114 }}
+                    style={{
+                      marginTop: 114,
+                    }}
+                    sx={{
+                      width:"100%",
+                      flexDirection: "row",
+                      alignItems: "center",
+                      justifyContent: "center",
+                    }}
                   >
                     <GridLoader />
                   </Grid>
@@ -54,5 +59,4 @@ function PrivateRoute({ component: Component, suspense, ...rest }) {
     />
   );
 }
-
 export { PrivateRoute };

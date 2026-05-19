@@ -1,9 +1,8 @@
 import React from "react";
+import { styled } from "@mui/material/styles";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import { Link as RouterLink } from "react-router-dom";
-
-import makeStyles from "@mui/styles/makeStyles";
 import Button from "@mui/material/Button";
 import Dialog from "@mui/material/Dialog";
 import Grid from "@mui/material/Grid";
@@ -13,43 +12,50 @@ import Divider from "@mui/material/Divider";
 
 // import FeedbackIcon from "@mui/icons-material/Feedback";
 
-const useStyles = makeStyles((theme) => ({
+const componentStyles = theme => ({
   dialogPaper: {
-    borderRadius: 0,
+    borderRadius: 0
   },
   headerPaper: {
     height: 90,
     width: 90,
     backgroundColor: "#1c355e",
-    zIndex: 9,
+    zIndex: 9
   },
   paper: {
     padding: theme.spacing(2),
     textAlign: "center",
     width: 260,
     marginTop: -50,
-    borderRadius: 0,
+    borderRadius: 0
   },
   cardHeader: {
     fontSize: 20,
     marginTop: 55,
-    fontWeight: 600,
+    fontWeight: 600
   },
   headerImage: {
     width: 70,
     height: 70,
     color: "#fff",
     marginTop: 10,
-    marginLeft: 10,
+    marginLeft: 10
   },
   divideMe: {
     marginTop: 10,
-    marginBottom: 10,
-  },
+    marginBottom: 10
+  }
+});
+const StyledRoot = styled("div")(({
+  theme
+}) => ({
+  display: "contents",
+  ...Object.entries(componentStyles(theme)).reduce((acc, [className, style]) => ({
+    ...acc,
+    [`& .${className}, &.${className}`]: style
+  }), {})
 }));
-
-export const ConfirmationDialog = (props) => {
-  const classes = useStyles();
+export const ConfirmationDialog = props => {
   const {
     title,
     children,
@@ -60,10 +66,11 @@ export const ConfirmationDialog = (props) => {
     open,
     setOpen,
     onConfirm,
-    onCancel,
+    onCancel
   } = props;
-  const { t } = useTranslation();
-
+  const {
+    t
+  } = useTranslation();
   ConfirmationDialog.propTypes = {
     title: PropTypes.string.isRequired,
     children: PropTypes.string,
@@ -74,16 +81,15 @@ export const ConfirmationDialog = (props) => {
     open: PropTypes.bool.isRequired,
     setOpen: PropTypes.func.isRequired,
     onConfirm: PropTypes.func.isRequired,
-    onCancel: PropTypes.func,
+    onCancel: PropTypes.func
   };
-  return (
-    <Dialog
-      open={open}
-      onClose={() => setOpen(false)}
-      aria-labelledby="confirmation-dialog"
-      classes={{ paper: classes.dialogPaper }}
-    >
-      <Grid container direction="column" className={classes.pageHolder}>
+  return <StyledRoot>
+    <Dialog open={open} onClose={() => setOpen(false)} aria-labelledby="confirmation-dialog" classes={{
+      paper: "dialogPaper"
+    }}>
+      <Grid container className={"pageHolder"} sx={{
+        flexDirection: "column"
+      }}>
         {/* <Grid item>
           <Grid
             container
@@ -91,116 +97,96 @@ export const ConfirmationDialog = (props) => {
           >
             <Grid
               item
-              className={classes.headerPaper}
+              className={"headerPaper"}
               style={{ marginLeft: 105 }}
             >
-              <FeedbackIcon className={classes.headerImage} />
+              <FeedbackIcon className={"headerImage"} />
             </Grid>
           </Grid>
-        </Grid> */}
-        <Grid item>
-          <Grid container direction="column">
-            <Grid item>
-              <Paper className={classes.paper} elevation={0}>
-                <Grid container direction="column">
-                  <Grid item>
-                    <Typography className={classes.cardHeader}>
+         </Grid> */}
+        <Grid>
+          <Grid container sx={{
+            flexDirection: "column"
+          }}>
+            <Grid>
+              <Paper className={"paper"} elevation={0}>
+                <Grid container sx={{
+                  flexDirection: "column"
+                }}>
+                  <Grid>
+                    <Typography className={"cardHeader"}>
                       {title}
                     </Typography>
                   </Grid>
-                  <Divider className={classes.divideMe} />
-                  <Grid item>
-                    {children === undefined
-                      ? ""
-                      : children.split("\n").map((i, key) => {
-                          return (
-                            <div key={key} style={{ minHeight: 20 }}>
+                  <Divider className={"divideMe"} />
+                  <Grid>
+                    {children === undefined ? "" : children.split("\n").map((i, key) => {
+                      return <div key={key} style={{
+                        minHeight: 20
+                      }}>
                               {i.length > 0 ? i : "\u00A0"}
-                            </div>
-                          );
-                        })}
+                            </div>;
+                    })}
                   </Grid>
-                  <Grid item>
-                    {alert === undefined
-                      ? ""
-                      : alert.split("\n").map((i, key) => {
-                          return (
-                            <div
-                              key={key}
-                              style={{
-                                minHeight: 20,
-                                color: "#d1495b",
-                                fontStyle: "italic",
-                              }}
-                            >
+                  <Grid>
+                    {alert === undefined ? "" : alert.split("\n").map((i, key) => {
+                      return <div key={key} style={{
+                        minHeight: 20,
+                        color: "#d1495b",
+                        fontStyle: "italic"
+                      }}>
                               {i.length > 0 ? i : "\u00A0"}
-                            </div>
-                          );
-                        })}
+                            </div>;
+                    })}
                   </Grid>
-                  {showHelp !== true ? (
-                    ""
-                  ) : (
-                    <Grid item>
+                  {showHelp !== true ? "" : <Grid>
                       {t("documents.showHelpText")}
                       <RouterLink to="help">
                         {t("documents.showHelpLinkText")}
                       </RouterLink>
-                    </Grid>
-                  )}
-                  <Grid container direction="row" style={{ marginTop: 20 }}>
-                    {cancelBtnLabel === "Hidden" ? (
-                      <Grid item xs={12}>
-                        <Button
-                          size="medium"
-                          variant="contained"
-                          color="primary"
-                          onClick={() => {
-                            setOpen(false);
-                            onConfirm();
-                          }}
-                        >
-                          {confirmBtnLabel === undefined
-                            ? "Yes"
-                            : confirmBtnLabel}
+                    </Grid>}
+                  <Grid container style={{
+                    marginTop: 20
+                  }} sx={{
+                    flexDirection: "row"
+                  }}>
+                    {cancelBtnLabel === "Hidden" ? <Grid size={{
+                      xs: 12
+                    }}>
+                        <Button size="medium" variant="contained" color="primary" onClick={() => {
+                        setOpen(false);
+                        onConfirm();
+                      }}>
+                          {confirmBtnLabel === undefined ? "Yes" : confirmBtnLabel}
                         </Button>
-                      </Grid>
-                    ) : (
-                      <>
-                        <Grid item xs={6} style={{ paddingLeft: 30 }}>
-                          <Button
-                            size="medium"
-                            variant="contained"
-                            color="primary"
-                            onClick={() => {
-                              setOpen(false);
-                              onConfirm();
-                            }}
-                          >
-                            {confirmBtnLabel === undefined
-                              ? t("home.yesButton")
-                              : confirmBtnLabel}
+                      </Grid> : <>
+                        <Grid style={{
+                        paddingLeft: 30
+                      }} size={{
+                        xs: 6
+                      }}>
+                          <Button size="medium" variant="contained" color="primary" onClick={() => {
+                          setOpen(false);
+                          onConfirm();
+                        }}>
+                            {confirmBtnLabel === undefined ? t("home.yesButton") : confirmBtnLabel}
                           </Button>
                         </Grid>
-                        <Grid item xs={6} style={{ paddingRight: 30 }}>
-                          <Button
-                            size="medium"
-                            variant="contained"
-                            color="secondary"
-                            onClick={() => {
-                              setOpen(false);
-                              {
-                                onCancel !== undefined ? onCancel() : "";
-                              }
-                            }}
-                          >
-                            {cancelBtnLabel === undefined
-                              ? "No"
-                              : cancelBtnLabel}
+                        <Grid style={{
+                        paddingRight: 30
+                      }} size={{
+                        xs: 6
+                      }}>
+                          <Button size="medium" variant="contained" color="secondary" onClick={() => {
+                          setOpen(false);
+                          {
+                            onCancel !== undefined ? onCancel() : "";
+                          }
+                        }}>
+                            {cancelBtnLabel === undefined ? "No" : cancelBtnLabel}
                           </Button>
                         </Grid>
-                      </>
-                    )}
+                      </>}
                   </Grid>
                 </Grid>
               </Paper>
@@ -209,5 +195,6 @@ export const ConfirmationDialog = (props) => {
         </Grid>
       </Grid>
     </Dialog>
-  );
+  
+    </StyledRoot>;
 };

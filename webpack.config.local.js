@@ -16,13 +16,19 @@ module.exports = {
     filename: "bundle.js",
   },
   devServer: {
-    stats: "minimal",
-    overlay: true,
+    client: {
+      logging: "warn",
+      overlay: true,
+    },
+    devMiddleware: {
+      stats: "minimal",
+    },
     historyApiFallback: true,
-    disableHostCheck: true,
+    allowedHosts: "all",
   },
   plugins: [
     new webpack.DefinePlugin({
+      "process.env.NODE_ENV": JSON.stringify(process.env.NODE_ENV),
       "process.env.API_URL": JSON.stringify(
         "https://devclientportalapi.lmgholdings.com"
       ),
@@ -37,6 +43,7 @@ module.exports = {
       "process.env.REACT_APP_RECAPTCHA_KEY": JSON.stringify(
         "6LfO8accAAAAAF2CsfrK31i_krkM2J1kMtVmOOpo"
       ),
+      "process.env.REACT_APP_ENV": JSON.stringify("development"),
        "process.env.REACT_APP_GOOGLE_MAP_ID": JSON.stringify(
         "456800fd87af0d8dfc36e22a"
       ),
@@ -52,7 +59,7 @@ module.exports = {
       {
         test: /\.(js|jsx)$/,
         exclude: /node_modules/,
-        loader: ["babel-loader"],
+        use: ["babel-loader"],
       },
       {
         test: /\.(less|css)$/,

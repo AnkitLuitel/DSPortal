@@ -1,125 +1,128 @@
 import React from "react";
+import { styled } from "@mui/material/styles";
 import { useForm } from "react-hook-form";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import { SaveLoader } from "@/_components";
-
-import makeStyles from '@mui/styles/makeStyles';
 import Grid from "@mui/material/Grid";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
 import InputAdornment from "@mui/material/InputAdornment";
-
-import PersonOutline from "@mui/icons-material/PersonOutline";
+import PersonOutline from "@mui/icons-material/PersonOutlineOutlined";
 import CheckIcon from '@mui/icons-material/Check';
-
-const useStyles = makeStyles((theme) => ({
+const componentStyles = theme => ({
   form: {
     width: "100%",
-    marginTop: theme.spacing(1),
+    marginTop: theme.spacing(1)
   },
-  submit: { margin: theme.spacing(3, 0, 2) },
-  buttonIco: { width: 24, height: 24, marginRight: 10, marginTop: 7 },
-  inputIco: { opacity: 0.6, color: "#1c355e" },
+  submit: {
+    margin: theme.spacing(3, 0, 2)
+  },
+  buttonIco: {
+    width: 24,
+    height: 24,
+    marginRight: 10,
+    marginTop: 7
+  },
+  inputIco: {
+    opacity: 0.6,
+    color: "#1c355e"
+  }
+});
+const StyledRoot = styled("div")(({
+  theme
+}) => ({
+  display: "contents",
+  ...Object.entries(componentStyles(theme)).reduce((acc, [className, style]) => ({
+    ...acc,
+    [`& .${className}, &.${className}`]: style
+  }), {})
 }));
-
-const EditName = ({ profile, saveUpdates, submitting, initialProfile }) => {
-  const classes = useStyles();
-  const { t } = useTranslation();
-  const { register, errors, handleSubmit } = useForm({
+const EditName = ({
+  profile,
+  saveUpdates,
+  submitting,
+  initialProfile
+}) => {
+  const {
+    t
+  } = useTranslation();
+  const {
+    register,
+    handleSubmit,
+    formState: {
+      errors
+    }
+  } = useForm({
     mode: "onChange",
     reValidateMode: "onChange",
     defaultValues: {
       firstName: profile[0].firstName,
-      lastName: profile[0].lastName,
-    },
+      lastName: profile[0].lastName
+    }
   });
-  const onSubmit = (data) => {
+  const onSubmit = data => {
     let newData = {
       ...initialProfile,
-      ...data,
+      ...data
     };
-
     saveUpdates(newData);
   };
-
-  return (
-    <form className={classes.form} onSubmit={handleSubmit(onSubmit)}>
-      <TextField
-        variant="outlined"
-        margin="normal"
-        fullWidth
-        id="firstName"
-        label={t("profile.firstName")}
-        name="firstName"
-        autoFocus
-        disabled={submitting}
-        error={!!errors.firstName}
-        helperText={errors.firstName ? errors.firstName.message : ""}
-        inputRef={register({
-          required: { value: true, message: t("profile.firstNameRequired") },
-        })}
-        size="small"
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <PersonOutline className={classes.inputIco} />
+  return <StyledRoot>
+    <form className={"form"} onSubmit={handleSubmit(onSubmit)}>
+      <TextField variant="outlined" margin="normal" fullWidth id="firstName" label={t("profile.firstName")} name="firstName" autoFocus disabled={submitting} error={!!errors.firstName} helperText={errors.firstName ? errors.firstName.message : ""} size="small" slotProps={{
+        input: {
+          startAdornment: <InputAdornment position="start">
+              <PersonOutline className={"inputIco"} />
             </InputAdornment>
-          ),
-        }}
-      />
-      <TextField
-        variant="outlined"
-        margin="normal"
-        fullWidth
-        id="lastName"
-        label={t("profile.lastName")}
-        name="lastName"
-        disabled={submitting}
-        error={!!errors.lastName}
-        helperText={errors.lastName ? errors.lastName.message : ""}
-        inputRef={register({
-          required: { value: true, message: t("profile.lastNameRequired") },
-        })}
-        size="small"
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <PersonOutline className={classes.inputIco} />
+        },
+        htmlInput: {
+          ...register("firstName", {
+            required: {
+              value: true,
+              message: t("profile.firstNameRequired")
+            }
+          })
+        }
+      }} />
+      <TextField variant="outlined" margin="normal" fullWidth id="lastName" label={t("profile.lastName")} name="lastName" disabled={submitting} error={!!errors.lastName} helperText={errors.lastName ? errors.lastName.message : ""} size="small" slotProps={{
+        input: {
+          startAdornment: <InputAdornment position="start">
+              <PersonOutline className={"inputIco"} />
             </InputAdornment>
-          ),
-        }}
-      />
-      <Grid container alignItems="center" justifyContent="center" direction="column">
-        <Grid item>
-          {submitting === false ? (
-            <Button
-              type="submit"
-              size="small"
-              variant="contained"
-              color="primary"
-              disabled={submitting}
-              className={classes.submit}
-              // style={{ width: 240, height: 50 }}
-              style={{height:35}}
-              startIcon={<CheckIcon />}
-            >
+        },
+        htmlInput: {
+          ...register("lastName", {
+            required: {
+              value: true,
+              message: t("profile.lastNameRequired")
+            }
+          })
+        }
+      }} />
+      <Grid container sx={{
+        alignItems: "center",
+        justifyContent: "center",
+        flexDirection: "column"
+      }}>
+        <Grid>
+          {submitting === false ? <Button type="submit" size="small" variant="contained" color="primary" disabled={submitting} className={"submit"}
+          // style={{ width: 240, height: 50 }}
+          style={{
+            height: 35
+          }} startIcon={<CheckIcon />}>
               {t("profile.update")}
-            </Button>
-          ) : (
-            <SaveLoader />
-          )}
+            </Button> : <SaveLoader />}
         </Grid>
       </Grid>
     </form>
-  );
+  
+    </StyledRoot>;
 };
-
 EditName.propTypes = {
   profile: PropTypes.array.isRequired,
   saveUpdates: PropTypes.func.isRequired,
   submitting: PropTypes.bool.isRequired,
-  initialProfile: PropTypes.object.isRequired,
+  initialProfile: PropTypes.object.isRequired
 };
-
 export default EditName;

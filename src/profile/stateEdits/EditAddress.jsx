@@ -1,17 +1,15 @@
 import React, { useState, useEffect, useRef } from "react";
+import { styled } from "@mui/material/styles";
 import { useForm, Controller } from "react-hook-form";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
 import { SaveLoader } from "@/_components";
 import { stateFunctions } from "../../_helpers/US-States";
-
-import makeStyles from "@mui/styles/makeStyles";
 import Grid from "@mui/material/Grid";
 import TextField from "@mui/material/TextField";
 import Autocomplete from "@mui/material/Autocomplete";
 import Button from "@mui/material/Button";
 import InputAdornment from "@mui/material/InputAdornment";
-
 import HomeIcon from "@mui/icons-material/Home";
 import { connect } from "react-redux";
 import CheckIcon from "@mui/icons-material/Check";
@@ -21,17 +19,34 @@ import FormControlLabel from "@mui/material/FormControlLabel";
 import { GreenCheckbox } from "../../_helpers/customMUI";
 import GooglePlaceAutocomplete from "@/_components/GooglePlaceAutocomplete";
 import { utilities } from "@/_helpers";
-
-const useStyles = makeStyles((theme) => ({
+const componentStyles = theme => ({
   form: {
     width: "100%",
-    marginTop: theme.spacing(1),
+    marginTop: theme.spacing(1)
   },
-  submit: { margin: theme.spacing(3, 0, 2) },
-  buttonIco: { width: 24, height: 24, marginRight: 10, marginTop: 7 },
-  inputIco: { opacity: 0.6, color: "#1c355e" },
+  submit: {
+    margin: theme.spacing(3, 0, 2)
+  },
+  buttonIco: {
+    width: 24,
+    height: 24,
+    marginRight: 10,
+    marginTop: 7
+  },
+  inputIco: {
+    opacity: 0.6,
+    color: "#1c355e"
+  }
+});
+const StyledRoot = styled("div")(({
+  theme
+}) => ({
+  display: "contents",
+  ...Object.entries(componentStyles(theme)).reduce((acc, [className, style]) => ({
+    ...acc,
+    [`& .${className}, &.${className}`]: style
+  }), {})
 }));
-
 const EditAddress = ({
   profile,
   saveUpdates,
@@ -49,11 +64,12 @@ const EditAddress = ({
   setCountyList,
   selectedStateRegionId,
   setIsLoadedNewzealandApi,
-  isLoadedNewzealandApi,
+  isLoadedNewzealandApi
 }) => {
   const countryCode = sessionStorage.getItem("LSCountryCode");
-  const classes = useStyles();
-  const { t } = useTranslation();
+  const {
+    t
+  } = useTranslation();
   const [address1, setAddress1] = useState(profile[0].homeAddr1 ?? "");
   const isMountedRef = useRef(null);
   const [isChecked, setIsChecked] = useState(false);
@@ -66,7 +82,6 @@ const EditAddress = ({
   const [isInitialLoadCounty, setIsInitialLoadCounty] = useState(false);
   const {
     register,
-    errors,
     handleSubmit,
     control,
     setValue,
@@ -74,6 +89,9 @@ const EditAddress = ({
     reset,
     getValues,
     watch,
+    formState: {
+      errors
+    }
   } = useForm({
     mode: "onChange",
     reValidateMode: "onChange",
@@ -85,14 +103,11 @@ const EditAddress = ({
       country: null,
       oldState: {
         abbrev: profile[0].state,
-        label: stateFunctions?.getStateNameFromShortName(
-          profile[0].state,
-          states,
-        ),
+        label: stateFunctions?.getStateNameFromShortName(profile[0].state, states)
       },
       addressState: null,
-      zip: profile[0].zip,
-    },
+      zip: profile[0].zip
+    }
   });
   const selectedCountry = watch("country");
 
@@ -203,7 +218,7 @@ const EditAddress = ({
   //   }
   // };
 
-  const updateInputBoxes = (data) => {
+  const updateInputBoxes = data => {
     // Used For Future
     // let address = data["address_components"].reduce((pre, cur) => {
     // if (cur.types.indexOf("postal_code") !== -1) {
@@ -232,72 +247,44 @@ const EditAddress = ({
     // }
     // return pre;
     let address = data.formatted_address;
-    const addressComponents = utilities.normalizeAddressComponents(
-      data.address_components,
-    );
-    let cityIndex = addressComponents.findIndex((x) =>
-      x.types.find((e) => e === "locality"),
-    );
-    let countyIndex = addressComponents.findIndex((x) =>
-      x.types.find((e) => e === "administrative_area_level_2"),
-    );
-    let stateIndex = addressComponents.findIndex((x) =>
-      x.types.find((e) => e === "administrative_area_level_1"),
-    );
-    let zipIndex = addressComponents.findIndex((x) =>
-      x.types.find((e) => e === "postal_code"),
-    );
-    let countryIndex = addressComponents.findIndex((x) =>
-      x.types.find((e) => e === "country"),
-    );
-    let derivedCity =
-      cityIndex === -1 ? "" : addressComponents[cityIndex].long_name;
-    let derivedCounty =
-      countyIndex === -1 && cityIndex === -1
-        ? ""
-        : addressComponents[countyIndex === -1 ? cityIndex : countyIndex]
-            .long_name;
-    let derivedState =
-      stateIndex === -1 ? "" : addressComponents[stateIndex].short_name;
-    let derivedCountry =
-      countryIndex === -1 ? "USA" : addressComponents[countryIndex].short_name;
-    let derivedZip =
-      zipIndex === -1 ? "" : addressComponents[zipIndex].short_name;
-
+    const addressComponents = utilities.normalizeAddressComponents(data.address_components);
+    let cityIndex = addressComponents.findIndex(x => x.types.find(e => e === "locality"));
+    let countyIndex = addressComponents.findIndex(x => x.types.find(e => e === "administrative_area_level_2"));
+    let stateIndex = addressComponents.findIndex(x => x.types.find(e => e === "administrative_area_level_1"));
+    let zipIndex = addressComponents.findIndex(x => x.types.find(e => e === "postal_code"));
+    let countryIndex = addressComponents.findIndex(x => x.types.find(e => e === "country"));
+    let derivedCity = cityIndex === -1 ? "" : addressComponents[cityIndex].long_name;
+    let derivedCounty = countyIndex === -1 && cityIndex === -1 ? "" : addressComponents[countyIndex === -1 ? cityIndex : countyIndex].long_name;
+    let derivedState = stateIndex === -1 ? "" : addressComponents[stateIndex].short_name;
+    let derivedCountry = countryIndex === -1 ? "USA" : addressComponents[countryIndex].short_name;
+    let derivedZip = zipIndex === -1 ? "" : addressComponents[zipIndex].short_name;
     let updatedData = {
       homeAddr1: address?.split(",")[0],
       city: derivedCity,
       county: derivedCounty,
       state: derivedState,
       country: derivedCountry === "CA" ? "CAN" : derivedCountry,
-      zip: derivedZip,
+      zip: derivedZip
     };
     setFillAddressData(updatedData);
-
     if (derivedZip !== "" || derivedZip !== null || derivedZip !== undefined) {
       setValue("zip", derivedZip);
       clearErrors("zip");
     } else {
       setValue("zip", null);
     }
-    if (
-      derivedCity !== "" ||
-      derivedCity !== null ||
-      derivedCity !== undefined
-    ) {
+    if (derivedCity !== "" || derivedCity !== null || derivedCity !== undefined) {
       setValue("city", derivedCity);
       clearErrors("city");
     } else {
       setValue("city", null);
     }
-
     const streetAddress = address?.split(",")[0];
     setAddress1(streetAddress);
     if (address.substr(address.substr(0, address.indexOf(",")))) {
       setAutoCompleteData(true);
     }
   };
-
   useEffect(() => {
     isMountedRef.current = true;
     if (isMountedRef.current && fillAddressData && !fillAddressData?.state) {
@@ -315,16 +302,10 @@ const EditAddress = ({
       isMountedRef.current = false;
     };
   }, [fillAddressData]);
-
-  const findState = (shortName) => {
+  const findState = shortName => {
     let retState = "";
     if (regionsList?.length > 0) {
-      let stateInfo = regionsList?.filter(
-        (x) =>
-          x.shortName === shortName ||
-          x.name === shortName?.substring(0, shortName.length - 7) ||
-          x.name === shortName,
-      );
+      let stateInfo = regionsList?.filter(x => x.shortName === shortName || x.name === shortName?.substring(0, shortName.length - 7) || x.name === shortName);
       if (stateInfo?.length > 0) {
         if (stateInfo[0]?.regionID) {
           retState = stateInfo[0];
@@ -333,67 +314,43 @@ const EditAddress = ({
     }
     return retState;
   };
-
-  const findCounty = (Description) => {
+  const findCounty = Description => {
     let retCounty = null;
     if (countyList?.length > 0) {
-      let countyInfo = countyList?.filter((x) => x.description === Description);
+      let countyInfo = countyList?.filter(x => x.description === Description);
       if (countyInfo?.length > 0) {
         retCounty = countyInfo[0];
       }
     }
     return retCounty;
   };
-
-  const selectedCountryCode =
-    selectedCountry?.code || countryData?.code || profile[0]?.country || countryCode;
+  const selectedCountryCode = selectedCountry?.code || countryData?.code || profile[0]?.country || countryCode;
   const usesZipTerminology = selectedCountryCode === "USA";
   const zipLabel = usesZipTerminology ? t("profile.zip") : t("profile.ausZip");
-  const zipRequiredMessage = usesZipTerminology
-    ? t("profile.zipRequired")
-    : t("profile.ausZipRequired");
-  const zipInvalidMessage = usesZipTerminology
-    ? t("profile.zipInvalid")
-    : t("profile.ausZipInvalid");
-
-  const validateZip = (value) => {
+  const zipRequiredMessage = usesZipTerminology ? t("profile.zipRequired") : t("profile.ausZipRequired");
+  const zipInvalidMessage = usesZipTerminology ? t("profile.zipInvalid") : t("profile.ausZipInvalid");
+  const validateZip = value => {
     const zipValue = value?.trim();
-
     if (!zipValue) {
       return true;
     }
-
     if (selectedCountryCode === "USA" && /^[0-9]{5}$/.test(zipValue)) {
       return true;
     }
-
-    if (
-      (selectedCountryCode === "AU" || selectedCountryCode === "AUS" || selectedCountryCode === "NZL") &&
-      /^[0-9]{4}$/.test(zipValue)
-    ) {
+    if ((selectedCountryCode === "AU" || selectedCountryCode === "AUS" || selectedCountryCode === "NZL") && /^[0-9]{4}$/.test(zipValue)) {
       return true;
     }
-
     if (selectedCountryCode === "KOR" && /^[0-9]{5}$/.test(zipValue)) {
       return true;
     }
-
     if (selectedCountryCode === "EU" && /^[a-zA-Z0-9\s-]{1,10}$/.test(zipValue)) {
       return true;
     }
-
     return zipInvalidMessage;
   };
-
   useEffect(() => {
     isMountedRef.current = true;
-    if (
-      isMountedRef.current &&
-      isLoadedNewzealandApi &&
-      regionsList !== undefined &&
-      regionsList != null &&
-      regionsList?.length > 0
-    ) {
+    if (isMountedRef.current && isLoadedNewzealandApi && regionsList !== undefined && regionsList != null && regionsList?.length > 0) {
       setValue("addressState", regionsList[0]);
       setSelectedStateRegionId(regionsList[0]?.regionID);
     }
@@ -401,55 +358,37 @@ const EditAddress = ({
       isMountedRef.current = false;
     };
   }, [isLoadedNewzealandApi, regionsList]);
-
-  useEffect(
-    () => {
-      isMountedRef.current = true;
-      if (
-        isMountedRef.current &&
-        countryData !== undefined &&
-        countryData != null
-      ) {
-        if (!fillAddressData && !isInitialLoadCountry) {
-          if (countryData) {
-            setIsInitialLoadCountry(true);
-            setValue("country", countryData);
-            setRegionId(countryData?.regionId);
-          } else {
-            setValue("country", null);
-            setRegionId();
-          }
-        } else if (fillAddressData && fillAddressData?.country) {
-          const countryFillData = stateFunctions.findCountryNameCode(
-            fillAddressData?.country,
-            countries,
-          );
-          if (countryFillData?.code === "NZL") {
-            setRegionId(countryFillData?.regionId);
-            setIsLoadedNewzealandApi(true);
-          }
-          setValue("country", countryFillData);
-          clearErrors("country");
-          setRegionId(countryFillData?.regionId);
-          // setSelectedStateRegionId(countryFillData?.regionId);
-        }
-      }
-      return () => {
-        isMountedRef.current = false;
-      };
-    },
-    [countryData, fillAddressData, profile[0]],
-    selectedStateRegionId,
-  );
-
   useEffect(() => {
     isMountedRef.current = true;
-    if (
-      isMountedRef.current &&
-      regionsList !== undefined &&
-      regionsList != null &&
-      regionsList?.length > 0
-    ) {
+    if (isMountedRef.current && countryData !== undefined && countryData != null) {
+      if (!fillAddressData && !isInitialLoadCountry) {
+        if (countryData) {
+          setIsInitialLoadCountry(true);
+          setValue("country", countryData);
+          setRegionId(countryData?.regionId);
+        } else {
+          setValue("country", null);
+          setRegionId();
+        }
+      } else if (fillAddressData && fillAddressData?.country) {
+        const countryFillData = stateFunctions.findCountryNameCode(fillAddressData?.country, countries);
+        if (countryFillData?.code === "NZL") {
+          setRegionId(countryFillData?.regionId);
+          setIsLoadedNewzealandApi(true);
+        }
+        setValue("country", countryFillData);
+        clearErrors("country");
+        setRegionId(countryFillData?.regionId);
+        // setSelectedStateRegionId(countryFillData?.regionId);
+      }
+    }
+    return () => {
+      isMountedRef.current = false;
+    };
+  }, [countryData, fillAddressData, profile[0]], selectedStateRegionId);
+  useEffect(() => {
+    isMountedRef.current = true;
+    if (isMountedRef.current && regionsList !== undefined && regionsList != null && regionsList?.length > 0) {
       if (!fillAddressData && !isInitialLoadState) {
         if (profile[0]?.state) {
           const regionData = findState(profile[0]?.state);
@@ -464,11 +403,7 @@ const EditAddress = ({
         }
       } else if (fillAddressData && fillAddressData?.state) {
         const stateData = findState(fillAddressData?.state);
-        if (
-          stateData !== null &&
-          stateData !== undefined &&
-          stateData?.regionID
-        ) {
+        if (stateData !== null && stateData !== undefined && stateData?.regionID) {
           setValue("addressState", stateData);
           clearErrors("addressState");
           setSelectedStateRegionId(stateData?.regionID);
@@ -483,16 +418,9 @@ const EditAddress = ({
       isMountedRef.current = false;
     };
   }, [regionId, regionsList, fillAddressData, profile[0]]);
-
   useEffect(() => {
     isMountedRef.current = true;
-    if (
-      isMountedRef.current &&
-      countyList !== undefined &&
-      countyList != null &&
-      profile[0] &&
-      countyList?.length > 0
-    ) {
+    if (isMountedRef.current && countyList !== undefined && countyList != null && profile[0] && countyList?.length > 0) {
       if (!fillAddressData && !isInitialLoadCounty) {
         if (profile[0]?.county) {
           setIsInitialLoadCounty(true);
@@ -517,8 +445,7 @@ const EditAddress = ({
       isMountedRef.current = false;
     };
   }, [countyList, fillAddressData, profile[0], regionId]);
-
-  const onSubmit = (data) => {
+  const onSubmit = data => {
     let addressInformation = {
       homeAddr1: address1 ? address1 : data.homeAddr1,
       homeAddr2: data.homeAddr2 || "",
@@ -526,23 +453,19 @@ const EditAddress = ({
       country: data.country?.code || null,
       county: data.county?.description || null,
       state: data.addressState?.shortName || null,
-      zip: data.zip || null,
+      zip: data.zip || null
     };
-
     let updatedData = {
       ...addressInformation,
-      dlState: profile[0].dlState
-        ? profile[0].dlState
-        : data.addressState?.shortName,
+      dlState: profile[0].dlState ? profile[0].dlState : data.addressState?.shortName
     };
     let newData = {
       ...initialProfile,
-      ...updatedData,
+      ...updatedData
     };
     saveUpdates(newData);
   };
-
-  const handleCheckboxChange = (event) => {
+  const handleCheckboxChange = event => {
     setIsChecked(event.target.checked);
     if (event.target.checked === true) {
       setAutoCompleteData(false);
@@ -565,13 +488,12 @@ const EditAddress = ({
       addressState: null,
       homeAddr1: null,
       homeAddr2: null,
-      zip: null,
+      zip: null
     });
     setAddress1("");
   };
-
-  return (
-    <form className={classes.form} onSubmit={handleSubmit(onSubmit)}>
+  return <StyledRoot>
+    <form className={"form"} onSubmit={handleSubmit(onSubmit)}>
       {/* <TextField
         variant="outlined"
         margin="normal"
@@ -593,11 +515,11 @@ const EditAddress = ({
         InputProps={{
           startAdornment: (
             <InputAdornment position="start">
-              <HomeIcon className={classes.inputIco} />
+              <HomeIcon className={"inputIco"} />
             </InputAdornment>
           ),
         }}
-      /> */}
+       /> */}
 
       {/* <GooglePlaceAutocomplete
         name="homeAddr1"
@@ -610,293 +532,171 @@ const EditAddress = ({
         // value={address1}
         errors={errors}
         // required={true}
-      /> */}
+       /> */}
 
-      <GooglePlaceAutocomplete
-        name="homeAddr1"
-        control={control}
-        rules={{
-          required: {
-            value: true,
-            message: t("registration.addressRequired"),
-          },
-        }}
-        label={t("registration.homeAddressLine1")}
-        startIcon={HomeIcon}
-        size="small"
-        startIconClassName={classes.inputIco}
-        countryCodes={countryCode === "USA" ? "US" : countryCode}
-        onPlaceSelected={updateInputBoxes}
-        defaultValue={getValues("homeAddr1") || profile[0]?.HomeAddr1}
-        errors={errors}
-        // value={address1}
-        manualMode={isChecked}
-        placeholder={t("registration.homeAddressPlaceHolder")}
-        // manualMode={isChecked}
-        onChange={(value) =>
-          setValue("homeAddr1", value, {
-            shouldDirty: true,
-            shouldValidate: true,
+      <GooglePlaceAutocomplete name="homeAddr1" control={control} rules={{
+        required: {
+          value: true,
+          message: t("registration.addressRequired")
+        }
+      }} label={t("registration.homeAddressLine1")} startIcon={HomeIcon} size="small" startIconClassName={"inputIco"} countryCodes={countryCode === "USA" ? "US" : countryCode} onPlaceSelected={updateInputBoxes} defaultValue={getValues("homeAddr1") || profile[0]?.HomeAddr1} errors={errors}
+      // value={address1}
+      manualMode={isChecked} placeholder={t("registration.homeAddressPlaceHolder")}
+      // manualMode={isChecked}
+      onChange={value => setValue("homeAddr1", value, {
+        shouldDirty: true,
+        shouldValidate: true
+      })} />
+
+      <TextField variant="outlined" margin="normal" fullWidth id="homeAddr2" label={t("profile.addrLine2")} name="homeAddr2" disabled={submitting} error={!!errors.homeAddr2} helperText={errors.homeAddr2 ? errors.homeAddr2.message : ""} size="small" slotProps={{
+        input: {
+          startAdornment: <InputAdornment position="start">
+              <HomeIcon className={"inputIco"} />
+            </InputAdornment>
+        },
+        htmlInput: {
+          ...register("homeAddr2", {
+            minLength: 0
           })
         }
-      />
-
-      <TextField
-        variant="outlined"
-        margin="normal"
-        fullWidth
-        id="homeAddr2"
-        label={t("profile.addrLine2")}
-        name="homeAddr2"
-        disabled={submitting}
-        error={!!errors.homeAddr2}
-        helperText={errors.homeAddr2 ? errors.homeAddr2.message : ""}
-        inputRef={register({
-          minLength: 0,
-        })}
-        size="small"
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <HomeIcon className={classes.inputIco} />
+      }} />
+      <TextField variant="outlined" margin="normal" fullWidth id="city" label={t("profile.city")} name="city" disabled={submitting} error={!!errors.city} helperText={errors.city ? errors.city.message : ""} size="small" slotProps={{
+        input: {
+          startAdornment: <InputAdornment position="start">
+              <HomeIcon className={"inputIco"} />
             </InputAdornment>
-          ),
-        }}
-      />
-      <TextField
-        variant="outlined"
-        margin="normal"
-        fullWidth
-        id="city"
-        label={t("profile.city")}
-        name="city"
-        disabled={submitting}
-        error={!!errors.city}
-        helperText={errors.city ? errors.city.message : ""}
-        inputRef={register({
-          required: { value: true, message: t("profile.cityRequired") },
-        })}
-        size="small"
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <HomeIcon className={classes.inputIco} />
+        },
+        htmlInput: {
+          ...register("city", {
+            required: {
+              value: true,
+              message: t("profile.cityRequired")
+            }
+          })
+        }
+      }} />
+      <Controller name="country" render={({
+        field: __propsField
+      }) => {
+        const props = {
+          ...__propsField,
+          value: __propsField.value ?? null
+        };
+        return <Autocomplete {...props} id="country" options={countries?.filter(x => x?.description !== "Canada")} getOptionLabel={option => option?.description || ""} isOptionEqualToValue={(option, value) => value?.code == option?.code} disabled={autoCompleteData} onChange={(_, data) => {
+          props.onChange(data);
+          setValue("addressState", null);
+          setValue("county", null);
+          setCountyList([]);
+          setRegionsList([]);
+          setSelectedStateRegionId(null);
+          if (data === null) {
+            setRegionId();
+          } else {
+            setRegionId(data.regionId);
+          }
+        }} renderInput={params => <TextField {...params} label={t("profile.country")} size="small" margin="normal" fullWidth variant="outlined" error={!!errors.country} helperText={errors.country ? errors.country.message : ""} slotProps={{
+          inputLabel: {
+            shrink: true
+          }
+        }} />} />;
+      }} control={control} rules={{
+        required: {
+          value: true,
+          message: t("profile.countryRequired")
+        }
+      }} />
+
+      <Controller name="addressState" render={({
+        field: __propsField
+      }) => {
+        const props = {
+          ...__propsField,
+          value: __propsField.value ?? null
+        };
+        return <Autocomplete {...props} id="addressState" options={regionsList?.length > 0 ? regionsList : []} getOptionLabel={option => option?.name} isOptionEqualToValue={(option, value) => value?.shortName === option?.shortName} disabled={submitting || autoCompleteStateData} onChange={(_, data) => {
+          props.onChange(data);
+          setValue("county", null);
+          setCountyList([]);
+          if (data === null) {
+            setSelectedStateRegionId();
+          } else {
+            setSelectedStateRegionId(data?.regionID);
+          }
+        }} renderInput={params => <TextField {...params} margin="normal" size="small" label={t("profile.state")} placeholder={t("profile.stateSelect")} error={!!errors.addressState} helperText={errors.addressState ? errors.addressState.message : ""} slotProps={{
+          inputLabel: {
+            shrink: true
+          }
+        }} />} />;
+      }} control={control} rules={{
+        required: {
+          value: true,
+          message: t("profile.stateRequired")
+        }
+      }} />
+
+      <Controller name="county" render={({
+        field: __propsField
+      }) => {
+        const props = {
+          ...__propsField,
+          value: __propsField.value ?? null
+        };
+        return <Autocomplete {...props} id="county" options={countyList?.length > 0 ? countyList : []} getOptionLabel={option => option?.description || ""} isOptionEqualToValue={(option, value) => value?.description == option?.description} disabled={submitting} onChange={(_, data) => props.onChange(data)} renderInput={params => <TextField {...params} label={t("registration.homeCounty")} placeholder={t("profile.countySelect")} size="small" margin="normal" fullWidth variant="outlined" error={!!errors.county} helperText={errors.county ? errors.county.message : ""} slotProps={{
+          inputLabel: {
+            shrink: true
+          }
+        }} />} />;
+      }} control={control} rules={{
+        required: {
+          value: true,
+          message: t("appointments.countyRequired")
+        }
+      }} />
+
+      <TextField variant="outlined" margin="normal" fullWidth id="zip" label={zipLabel} name="zip" disabled={submitting} error={!!errors.zip} helperText={errors.zip ? errors.zip.message : ""} size="small" slotProps={{
+        input: {
+          startAdornment: <InputAdornment position="start">
+              <HomeIcon className={"inputIco"} />
             </InputAdornment>
-          ),
-        }}
-      />
-      <Controller
-        name="country"
-        render={(props) => (
-          <Autocomplete
-            {...props}
-            id="country"
-            options={countries?.filter((x) => x?.description !== "Canada")}
-            getOptionLabel={(option) => option?.description || ""}
-            isOptionEqualToValue={(option, value) =>
-              value?.code == option?.code
-            }
-            disabled={autoCompleteData}
-            onChange={(_, data) => {
-              props.onChange(data);
-              setValue("addressState", null);
-              setValue("county", null);
-              setCountyList([]);
-              setRegionsList([]);
-              setSelectedStateRegionId(null);
-              if (data === null) {
-                setRegionId();
-              } else {
-                setRegionId(data.regionId);
-              }
-            }}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label={t("profile.country")}
-                size="small"
-                margin="normal"
-                fullWidth
-                variant="outlined"
-                error={!!errors.country}
-                helperText={errors.country ? errors.country.message : ""}
-                InputLabelProps={{
-                  shrink: true,
-                }}
-              />
-            )}
-          />
-        )}
-        control={control}
-        rules={{
-          required: {
-            value: true,
-            message: t("profile.countryRequired"),
-          },
-        }}
-      />
+        },
+        htmlInput: {
+          ...register("zip", {
+            required: {
+              value: true,
+              message: zipRequiredMessage
+            },
+            validate: validateZip
+          })
+        }
+      }} />
 
-      <Controller
-        name="addressState"
-        render={(props) => (
-          <Autocomplete
-            {...props}
-            id="addressState"
-            options={regionsList?.length > 0 ? regionsList : []}
-            getOptionLabel={(option) => option?.name}
-            isOptionEqualToValue={(option, value) =>
-              value?.shortName === option?.shortName
-            }
-            disabled={submitting || autoCompleteStateData}
-            onChange={(_, data) => {
-              props.onChange(data);
-              setValue("county", null);
-              setCountyList([]);
-              if (data === null) {
-                setSelectedStateRegionId();
-              } else {
-                setSelectedStateRegionId(data?.regionID);
-              }
-            }}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                margin="normal"
-                size="small"
-                label={t("profile.state")}
-                placeholder={t("profile.stateSelect")}
-                InputLabelProps={{ shrink: true }}
-                error={!!errors.addressState}
-                helperText={
-                  errors.addressState ? errors.addressState.message : ""
-                }
-              />
-            )}
-          />
-        )}
-        control={control}
-        rules={{
-          required: { value: true, message: t("profile.stateRequired") },
-        }}
-      />
-
-      <Controller
-        name="county"
-        render={(props) => (
-          <Autocomplete
-            {...props}
-            id="county"
-            options={countyList?.length > 0 ? countyList : []}
-            getOptionLabel={(option) => option?.description || ""}
-            isOptionEqualToValue={(option, value) =>
-              value?.description == option?.description
-            }
-            disabled={submitting}
-            onChange={(_, data) => props.onChange(data)}
-            renderInput={(params) => (
-              <TextField
-                {...params}
-                label={t("registration.homeCounty")}
-                placeholder={t("profile.countySelect")}
-                size="small"
-                margin="normal"
-                fullWidth
-                variant="outlined"
-                error={!!errors.county}
-                helperText={errors.county ? errors.county.message : ""}
-                InputLabelProps={{
-                  shrink: true,
-                }}
-              />
-            )}
-          />
-        )}
-        control={control}
-        rules={{
-          required: {
-            value: true,
-            message: t("appointments.countyRequired"),
-          },
-        }}
-      />
-
-      <TextField
-        variant="outlined"
-        margin="normal"
-        fullWidth
-        id="zip"
-        label={zipLabel}
-        name="zip"
-        disabled={submitting}
-        error={!!errors.zip}
-        helperText={errors.zip ? errors.zip.message : ""}
-        inputRef={register({
-          required: {
-            value: true,
-            message: zipRequiredMessage,
-          },
-          validate: validateZip,
-        })}
-        size="small"
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <HomeIcon className={classes.inputIco} />
-            </InputAdornment>
-          ),
-        }}
-      />
-
-      <Grid
-        container
-        sx={{
-          display: "flex",
-          justifyContent: "left",
-          alignItems: "left",
-        }}
-      >
+      <Grid container sx={{
+        display: "flex",
+        justifyContent: "left",
+        alignItems: "left"
+      }}>
         <FormGroup>
-          <FormControlLabel
-            control={
-              <GreenCheckbox
-                checked={isChecked}
-                onChange={handleCheckboxChange}
-              />
-            }
-            label={t("profile.manualUpdate")}
-          />
+          <FormControlLabel control={<GreenCheckbox checked={isChecked} onChange={handleCheckboxChange} />} label={t("profile.manualUpdate")} />
         </FormGroup>
       </Grid>
 
-      <Grid
-        container
-        alignItems="center"
-        justifyContent="center"
-        direction="column"
-      >
-        <Grid item>
-          {submitting === false ? (
-            <Button
-              type="submit"
-              size="small"
-              variant="contained"
-              color="primary"
-              disabled={submitting}
-              className={classes.submit}
-              style={{ height: 35 }}
-              startIcon={<CheckIcon />}
-            >
+      <Grid container sx={{
+        alignItems: "center",
+        justifyContent: "center",
+        flexDirection: "column"
+      }}>
+        <Grid>
+          {submitting === false ? <Button type="submit" size="small" variant="contained" color="primary" disabled={submitting} className={"submit"} style={{
+            height: 35
+          }} startIcon={<CheckIcon />}>
               {t("profile.update")}
-            </Button>
-          ) : (
-            <SaveLoader />
-          )}
+            </Button> : <SaveLoader />}
         </Grid>
       </Grid>
     </form>
-  );
+  
+    </StyledRoot>;
 };
-
 EditAddress.propTypes = {
   profile: PropTypes.array.isRequired,
   countries: PropTypes.array.isRequired,
@@ -915,11 +715,12 @@ EditAddress.propTypes = {
   setCountyList: PropTypes.func,
   selectedStateRegionId: PropTypes.number,
   setIsLoadedNewzealandApi: PropTypes.func,
-  isLoadedNewzealandApi: PropTypes.bool,
+  isLoadedNewzealandApi: PropTypes.bool
 };
 function mapStateToProps(state) {
-  return { states: state.states };
+  return {
+    states: state.states
+  };
 }
 const mapDispatchToProps = {};
-
 export default connect(mapStateToProps, mapDispatchToProps)(EditAddress);

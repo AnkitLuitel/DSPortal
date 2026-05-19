@@ -1,10 +1,10 @@
 import React, { useState, useEffect, useRef } from "react";
+import { styled } from "@mui/material/styles";
 import { Link as RouterLink } from "react-router-dom";
 import PropTypes from "prop-types";
 import { connect } from "react-redux";
 import Cookies from "universal-cookie";
 import { useTranslation } from "react-i18next";
-
 import { loadStates } from "../_redux/actions/dataListActions";
 import { loadDocuments } from "../_redux/actions/documentActions";
 import { userChangeLanguage } from "../_redux/actions/languageActions";
@@ -22,14 +22,10 @@ import NotificationsCard from "./NotificationsCard";
 import DevicesCard from "./DevicesCard";
 import { RingLoader } from "@/_components";
 import { langConversionHelper } from "@/_helpers";
-
-import makeStyles from "@mui/styles/makeStyles";
-import withStyles from "@mui/styles/withStyles";
 import Grid from "@mui/material/Grid";
 import Paper from "@mui/material/Paper";
 import Typography from "@mui/material/Typography";
 import Button from "@mui/material/Button";
-
 import NotificationsIcon from "@mui/icons-material/Notifications";
 import InsertInvitationIcon from "@mui/icons-material/InsertInvitation";
 import CreditCard from "@mui/icons-material/CreditCard";
@@ -38,26 +34,32 @@ import MoreHorizIcon from "@mui/icons-material/MoreHoriz";
 import CloseIcon from "@mui/icons-material/Close";
 import ForwardIcon from "@mui/icons-material/Forward";
 import QuestionAnswerOutlinedIcon from "@mui/icons-material/QuestionAnswerOutlined";
-
 import FAQCard from "../faq/FAQCard";
 import { CustomHomeButton, CustomAnimatedButton } from "../_helpers/customMUI";
-
 import five9chatConfig, { applyFive9WidgetClass } from "../help/chat";
 import { LifeSafer } from "../_helpers/BrandConstants";
-
-const CustomButton = withStyles({
-  root: {
-    minWidth: 10,
-    borderRadius: 45,
-  },
-  label: {
-    color: "#111",
-  },
-})(Button);
-
-const useStyles = makeStyles((theme) => ({
+import { styledSlots, resolveStyledSlots } from "../_helpers/styledSlots";
+const CustomButton = styled(Button)(({ theme }) =>
+  styledSlots(
+    resolveStyledSlots(
+      {
+        root: {
+          minWidth: 10,
+          borderRadius: 45,
+        },
+        label: {
+          color: "#111",
+        },
+      },
+      theme,
+    ),
+  ),
+);
+const componentStyles = (theme) => ({
   toolbar: theme.mixins.toolbar,
-  content: { flexGrow: 1 },
+  content: {
+    flexGrow: 1,
+  },
   topGrid: {
     [theme.breakpoints.up("sm")]: {
       padding: theme.spacing(6),
@@ -117,8 +119,17 @@ const useStyles = makeStyles((theme) => ({
       marginBottom: 24,
     },
   },
+});
+const StyledRoot = styled("div")(({ theme }) => ({
+  display: "contents",
+  ...Object.entries(componentStyles(theme)).reduce(
+    (acc, [className, style]) => ({
+      ...acc,
+      [`& .${className}, &.${className}`]: style,
+    }),
+    {},
+  ),
 }));
-
 function HomePage({
   selectedLanguage,
   appointments,
@@ -142,7 +153,6 @@ function HomePage({
   accountHistory,
 }) {
   const countryCode = sessionStorage.getItem("LSCountryCode");
-  const classes = useStyles();
   const cookies = new Cookies();
   const user = cookies.get("lifesaferUser");
   const isMountedRef = useRef(null);
@@ -150,7 +160,6 @@ function HomePage({
   const [selectedDevice, setSelectedDevice] = useState();
   const [menuOpen, setMenuOpen] = useState(false);
   const [balance, setBalance] = useState(null);
-
   const [paymentCarouselIndex, setPaymentCarouselIndex] = useState(0);
   const [nextAppointment, setNextAppointment] = useState(undefined);
   const [alertNotice, setAlertNotice] = useState(false);
@@ -188,7 +197,6 @@ function HomePage({
         i18n.changeLanguage(prefLang);
         userChangeLanguage([prefLang]);
       }
-
       if (states === undefined || states[0].CurrentState === "Undefined") {
         if (isMountedRef.current) {
           // is this causing an issue on initial render?
@@ -212,7 +220,7 @@ function HomePage({
           loadDocuments(user.clientID, user.userId, localStoreLangID).catch(
             (error) => {
               console.log("Loading documents failed! " + error);
-            }
+            },
           );
         }
       }
@@ -253,7 +261,6 @@ function HomePage({
       }
       return () => (isMountedRef.current = false);
     }, []);
-
     useEffect(() => {
       if (appointments[0].CurrentState !== "Undefined") {
         setNextAppointment(appointments[0]);
@@ -262,16 +269,14 @@ function HomePage({
         });
       }
     }, [appointments]);
-
     useEffect(() => {
       if (notifications[0].CurrentState !== "Undefined") {
         const unread = notifications.filter(
-          (x) => x.NotificationStatus === "Unread"
+          (x) => x.NotificationStatus === "Unread",
         ).length;
         onNotificationsUpdate(unread);
       }
     }, [notifications]);
-
     useEffect(() => {
       if (devices[0].CurrentState !== "Undefined") {
         if (selectedDevice === undefined) {
@@ -279,11 +284,10 @@ function HomePage({
         }
       }
     }, [devices]);
-
     useEffect(() => {
       if (paymentMethod[0].CurrentState !== "Undefined") {
         let filteredCards = paymentMethod.filter(
-          (x) => x.CreditCardStatus === "Active"
+          (x) => x.CreditCardStatus === "Active",
         ); //Find the active card (if one)
         if (filteredCards.length === 0) {
           setAlertNotice(true);
@@ -292,14 +296,12 @@ function HomePage({
         }
       }
     }, [paymentMethod]);
-
     useEffect(() => {
       if (accountHistory[0].CurrentState === "Undefined") {
         loadAccountHistory(user.clientID).catch((error) => {
           console.log("Loading account history failed! " + error);
         });
       }
-
       if (
         accountHistory[0].CurrentState !== "Undefined" &&
         accountHistory[0].CurrentState !== "Reset"
@@ -307,125 +309,176 @@ function HomePage({
         setBalance(accountHistory[0].balance);
       }
     }, [accountHistory]);
-
     const handleDeviceChange = (deviceIndex) => {
       setCarouselIndex(deviceIndex);
       const newDevice = devices[deviceIndex].unitName;
       setSelectedDevice(newDevice);
     };
-
     const handlePaymentChange = (paymentIndex) => {
       setPaymentCarouselIndex(paymentIndex);
     };
-
     const handleMenuChange = () => {
       setMenuOpen(!menuOpen);
     };
-
     return (
-      <div className={classes.content}>
-        <div className={classes.toolbar} />
-        <div id="smcx-sdk" />
-        <Grid
-          container
-          direction="row"
-          justifyContent="center"
-          className={classes.topGrid}
-        >
-          <Grid item className={classes.cardSpace}>
-            <Paper className={classes.paper} elevation={2}>
-              <Grid container direction="column">
-                <Grid item style={{ height: 36 }}>
-                  <Grid container direction="row">
-                    <Grid item xs={10}>
-                      <Typography
-                        className={classes.cardHeader}
-                        style={{ letterSpacing: "0.0em" }}
-                      >
-                        {t("home.upcomingAppointments")}
-                      </Typography>
-                    </Grid>
-                    <Grid item xs={2} style={{ marginTop: -3 }}>
-                      <CustomButton
-                        component={RouterLink}
-                        to="appointments"
-                        variant="contained"
-                        color="secondary"
-                        startIcon={
-                          <ForwardIcon
-                            style={{ marginLeft: 14, color: "#1c355e" }}
-                          />
-                        }
-                        style={{ width: 36, height: 36 }}
-                        onClick={() => {
-                          updateSelectedNav("/appointments");
+      <StyledRoot>
+        <div className={"content"}>
+          <div className={"toolbar"} />
+          <div id="smcx-sdk" />
+          <Grid
+            container
+            className={"topGrid"}
+            sx={{
+              flexDirection: "row",
+              justifyContent: "center",
+            }}
+          >
+            <Grid className={"cardSpace"}>
+              <Paper className={"paper"} elevation={2}>
+                <Grid
+                  container
+                  sx={{
+                    flexDirection: "column",
+                  }}
+                >
+                  <Grid
+                    style={{
+                      height: 36,
+                    }}
+                  >
+                    <Grid
+                      container
+                      sx={{
+                        flexDirection: "row",
+                      }}
+                    >
+                      <Grid
+                        size={{
+                          xs: 10,
                         }}
-                      />
-                    </Grid>
-                  </Grid>
-                </Grid>
-                <Grid item style={{ marginTop: 5, textAlign: "center" }}>
-                  {appointments[0].CurrentState === "Undefined" ||
-                  devices[0].CurrentState === "Undefined" ||
-                  nextAppointment === undefined ? (
-                    <div style={{ marginLeft: 90, marginTop: 40 }}>
-                      <RingLoader />
-                    </div>
-                  ) : nextAppointment.appointmentDate !== undefined ? (
-                    <AppointmentsCard dashboardInfo={nextAppointment} />
-                  ) : devices[0].CurrentState === "None" ? (
-                    <>
-                      <InsertInvitationIcon className={classes.customIcon} />
-                      <Typography className={classes.customTypo}>
-                        {t("home.noAppointments")}
-                      </Typography>
-                    </>
-                  ) : (
-                    <>
-                      <InsertInvitationIcon className={classes.customIcon} />
-                      <Typography
-                        className={classes.customTypo}
-                        style={{ marginTop: -160 }}
                       >
-                        {t("home.noAppointments")}
-                      </Typography>
-                      {!user?.isFranchise && (
-                        <RouterLink
-                          to={{
-                            pathname: "schedule",
-                            cleanProps: { dirty: false },
+                        <Typography
+                          className={"cardHeader"}
+                          style={{
+                            letterSpacing: "0.0em",
                           }}
                         >
-                          <CustomAnimatedButton
-                            onClick={() => {
-                              updateSelectedNav("/appointments");
+                          {t("home.upcomingAppointments")}
+                        </Typography>
+                      </Grid>
+                      <Grid
+                        style={{
+                          marginTop: -3,
+                        }}
+                        size={{
+                          xs: 2,
+                        }}
+                      >
+                        <CustomButton
+                          component={RouterLink}
+                          to="appointments"
+                          variant="contained"
+                          color="secondary"
+                          startIcon={
+                            <ForwardIcon
+                              style={{
+                                marginLeft: 14,
+                                color: "#1c355e",
+                              }}
+                            />
+                          }
+                          style={{
+                            width: 36,
+                            height: 36,
+                          }}
+                          onClick={() => {
+                            updateSelectedNav("/appointments");
+                          }}
+                        />
+                      </Grid>
+                    </Grid>
+                  </Grid>
+                  <Grid
+                    style={{
+                      marginTop: 5,
+                      textAlign: "center",
+                    }}
+                  >
+                    {appointments[0].CurrentState === "Undefined" ||
+                    devices[0].CurrentState === "Undefined" ||
+                    nextAppointment === undefined ? (
+                      <div
+                        style={{
+                          marginLeft: 90,
+                          marginTop: 40,
+                        }}
+                      >
+                        <RingLoader />
+                      </div>
+                    ) : nextAppointment.appointmentDate !== undefined ? (
+                      <AppointmentsCard dashboardInfo={nextAppointment} />
+                    ) : devices[0].CurrentState === "None" ? (
+                      <>
+                        <InsertInvitationIcon className={"customIcon"} />
+                        <Typography className={"customTypo"}>
+                          {t("home.noAppointments")}
+                        </Typography>
+                      </>
+                    ) : (
+                      <>
+                        <InsertInvitationIcon className={"customIcon"} />
+                        <Typography
+                          className={"customTypo"}
+                          style={{
+                            marginTop: -160,
+                          }}
+                        >
+                          {t("home.noAppointments")}
+                        </Typography>
+                        {!user?.isFranchise && (
+                          <RouterLink
+                            to={{
+                              pathname: "schedule",
+                              cleanProps: {
+                                dirty: false,
+                              },
                             }}
                           >
-                            {t("home.scheduleButton")}
-                          </CustomAnimatedButton>
-                        </RouterLink>
-                      )}
-                    </>
-                  )}
+                            <CustomAnimatedButton
+                              onClick={() => {
+                                updateSelectedNav("/appointments");
+                              }}
+                            >
+                              {t("home.scheduleButton")}
+                            </CustomAnimatedButton>
+                          </RouterLink>
+                        )}
+                      </>
+                    )}
+                  </Grid>
                 </Grid>
-              </Grid>
-            </Paper>
-          </Grid>
+              </Paper>
+            </Grid>
 
-          {countryCode === "USA" &&
-            nextPayment[0].paymentDate !== undefined &&
-            nextPayment[0].paymentDate !== null &&
-            nextPayment[0].paymentAmount !== undefined &&
-            nextPayment[0].paymentAmount !== null &&
-            nextPayment[0].paymentAmount > 0 &&
-            balance > 0 &&
-            !user?.isFranchise &&
-            user?.installed && (
-              <Grid item className={classes.cardSpace}>
-                <Paper className={classes.paper} elevation={2}>
-                  <Grid container direction="column">
-                    {/* {nextPayment[0].CurrentState === "None" ? (
-                    <Grid item style={{ height: 36 }}>
+            {countryCode === "USA" &&
+              nextPayment[0].paymentDate !== undefined &&
+              nextPayment[0].paymentDate !== null &&
+              nextPayment[0].paymentAmount !== undefined &&
+              nextPayment[0].paymentAmount !== null &&
+              nextPayment[0].paymentAmount > 0 &&
+              balance > 0 &&
+              !user?.isFranchise &&
+              user?.installed && (
+                <Grid className={"cardSpace"}>
+                  <Paper className={"paper"} elevation={2}>
+                    <Grid
+                      container
+                      sx={{
+                        flexDirection: "column",
+                      }}
+                    >
+                      {/* {nextPayment[0].CurrentState === "None" ? (
+                     <Grid item style={{ height: 36 }}>
                       <Grid container direction="row">
                         <Grid item xs={10}>
                           {nextPayment[0].CurrentState === "Undefined" ||
@@ -442,16 +495,16 @@ function HomePage({
                               nextPayment[0].paidToDate,
                               "day"
                             )) ? (
-                            <Typography className={classes.cardHeader}>
+                            <Typography className={"cardHeader"}>
                               {t("home.upcomingPayments")}
                             </Typography>
                           ) : moment().isAfter(nextPayment[0].paidToDate) ===
                             true ? (
-                            <Typography className={classes.redCardHeader}>
+                            <Typography className={"redCardHeader"}>
                               {t("home.paymentPastDue")}
                             </Typography>
                           ) : (
-                            <Typography className={classes.cardHeader}>
+                            <Typography className={"cardHeader"}>
                               {t("home.upcomingPayments")}
                             </Typography>
                           )}
@@ -474,239 +527,358 @@ function HomePage({
                           />
                         </Grid>
                       </Grid>
-                    </Grid>
-                  ) : null} */}
+                     </Grid>
+                     ) : null} */}
 
-                    <Grid item style={{ marginTop: 5, textAlign: "center" }}>
-                      {nextPayment[0].CurrentState === "Undefined" ||
-                      paymentMethod[0].CurrentState === "Undefined" ||
-                      balance === null ? (
-                        <div style={{ marginLeft: 90, marginTop: 40 }}>
-                          <RingLoader />
-                        </div>
-                      ) : (nextPayment[0].paymentDate !== undefined &&
-                          nextPayment[0].paymentDate !== null &&
-                          nextPayment[0].paymentAmount !== undefined &&
-                          nextPayment[0].paymentAmount !== null &&
-                          nextPayment[0].paymentAmount > 0 &&
-                          countryCode !== "AU") ||
-                        (balance > 0 && countryCode !== "AU") ? (
-                        <PaymentsCard
-                          dashboardInfo={nextPayment}
-                          updateSelectedNav={updateSelectedNav}
-                          carouselIndex={paymentCarouselIndex}
-                          onPaymentChange={handlePaymentChange}
-                          balance={balance}
-                          paymentMethod={paymentMethod}
-                        />
-                      ) : alertNotice === false ? (
-                        <>
-                          <CreditCard className={classes.customIcon} />
-                          <Typography className={classes.customTypo}>
-                            {t("home.noPayments")}
-                          </Typography>
-                        </>
-                      ) : (
-                        <>
-                          <Grid container direction="row">
-                            <Grid item xs={10}>
-                              <Typography className={classes.cardHeader}>
-                                {t("home.upcomingPayments")}
-                              </Typography>
+                      <Grid
+                        style={{
+                          marginTop: 5,
+                          textAlign: "center",
+                        }}
+                      >
+                        {nextPayment[0].CurrentState === "Undefined" ||
+                        paymentMethod[0].CurrentState === "Undefined" ||
+                        balance === null ? (
+                          <div
+                            style={{
+                              marginLeft: 90,
+                              marginTop: 40,
+                            }}
+                          >
+                            <RingLoader />
+                          </div>
+                        ) : (nextPayment[0].paymentDate !== undefined &&
+                            nextPayment[0].paymentDate !== null &&
+                            nextPayment[0].paymentAmount !== undefined &&
+                            nextPayment[0].paymentAmount !== null &&
+                            nextPayment[0].paymentAmount > 0 &&
+                            countryCode !== "AU") ||
+                          (balance > 0 && countryCode !== "AU") ? (
+                          <PaymentsCard
+                            dashboardInfo={nextPayment}
+                            updateSelectedNav={updateSelectedNav}
+                            carouselIndex={paymentCarouselIndex}
+                            onPaymentChange={handlePaymentChange}
+                            balance={balance}
+                            paymentMethod={paymentMethod}
+                          />
+                        ) : alertNotice === false ? (
+                          <>
+                            <CreditCard className={"customIcon"} />
+                            <Typography className={"customTypo"}>
+                              {t("home.noPayments")}
+                            </Typography>
+                          </>
+                        ) : (
+                          <>
+                            <Grid
+                              container
+                              sx={{
+                                flexDirection: "row",
+                              }}
+                            >
+                              <Grid
+                                size={{
+                                  xs: 10,
+                                }}
+                              >
+                                <Typography className={"cardHeader"}>
+                                  {t("home.upcomingPayments")}
+                                </Typography>
+                              </Grid>
+                              <Grid
+                                style={{
+                                  marginTop: -3,
+                                }}
+                                size={{
+                                  xs: 2,
+                                }}
+                              >
+                                <CustomButton
+                                  component={RouterLink}
+                                  to="payments"
+                                  variant="contained"
+                                  color="secondary"
+                                  startIcon={
+                                    <ForwardIcon
+                                      style={{
+                                        marginLeft: 14,
+                                        color: "#1c355e",
+                                      }}
+                                    />
+                                  }
+                                  style={{
+                                    width: 36,
+                                    height: 36,
+                                  }}
+                                  onClick={() => {
+                                    updateSelectedNav("/payments");
+                                  }}
+                                />
+                              </Grid>
                             </Grid>
-                            <Grid item xs={2} style={{ marginTop: -3 }}>
-                              <CustomButton
-                                component={RouterLink}
-                                to="payments"
-                                variant="contained"
-                                color="secondary"
-                                startIcon={
-                                  <ForwardIcon
-                                    style={{ marginLeft: 14, color: "#1c355e" }}
-                                  />
-                                }
-                                style={{ width: 36, height: 36 }}
+                            <CreditCard className={"customIcon"} />
+                            <Typography
+                              className={"customTypo"}
+                              style={{
+                                marginTop: -160,
+                              }}
+                            >
+                              {t("home.paymentsSignUp")}
+                            </Typography>
+                            <RouterLink
+                              to={{
+                                pathname: "payments",
+                                paymentProps: {
+                                  tabId: 2,
+                                },
+                              }}
+                            >
+                              <CustomAnimatedButton
                                 onClick={() => {
                                   updateSelectedNav("/payments");
                                 }}
-                              />
-                            </Grid>
-                          </Grid>
-                          <CreditCard className={classes.customIcon} />
-                          <Typography
-                            className={classes.customTypo}
-                            style={{ marginTop: -160 }}
-                          >
-                            {t("home.paymentsSignUp")}
-                          </Typography>
-                          <RouterLink
-                            to={{
-                              pathname: "payments",
-                              paymentProps: { tabId: 2 },
-                            }}
-                          >
-                            <CustomAnimatedButton
-                              onClick={() => {
-                                updateSelectedNav("/payments");
-                              }}
-                            >
-                              <span></span>
-                              <span></span>
-                              <span></span>
-                              <span></span>
-                              {t("home.signUpButton")}
-                            </CustomAnimatedButton>
-                          </RouterLink>
-                        </>
-                      )}
-                    </Grid>
-                  </Grid>
-                </Paper>
-              </Grid>
-            )}
-
-          <Grid item className={classes.cardSpace}>
-            <Paper className={classes.paper} elevation={2}>
-              <Grid container direction="column">
-                <Grid item>
-                  <Typography className={classes.cardHeader}>
-                    {t("navigation.notifications")}
-                  </Typography>
-                </Grid>
-                <Grid item style={{ marginTop: 5, textAlign: "center" }}>
-                  {notifications[0].CurrentState === "Undefined" ? (
-                    <div style={{ marginLeft: 90, marginTop: 40 }}>
-                      <RingLoader />
-                    </div>
-                  ) : notifications[0].CurrentState !== "None" ? (
-                    <NotificationsCard notifications={notifications} />
-                  ) : (
-                    <>
-                      <NotificationsIcon className={classes.customIcon} />
-                      <Typography className={classes.customTypo}>
-                        {t("home.noNotifications")}
-                      </Typography>
-                    </>
-                  )}
-                </Grid>
-              </Grid>
-            </Paper>
-          </Grid>
-
-          {devices[0] !== undefined &&
-          devices[0].CurrentState !== "Undefined" &&
-          devices[0].CurrentState !== "None" &&
-          user?.installed ? (
-            <Grid item className={classes.cardSpace}>
-              <Paper className={classes.paper} elevation={2}>
-                <Grid container direction="column">
-                  <Grid item style={{ height: 36 }}>
-                    <Grid container direction="row">
-                      <Grid item xs={10}>
-                        <Typography className={classes.cardHeader}>
-                          {t("home.deviceInfo")}
-                        </Typography>
-                      </Grid>
-                      <Grid item xs={2} style={{ marginTop: -3 }}>
-                        {devices[0] === undefined ||
-                        devices[0].CurrentState === "Undefined" ||
-                        devices[0].CurrentState === "None" ? (
-                          <div></div>
-                        ) : (
-                          <CustomButton
-                            variant="contained"
-                            color="secondary"
-                            startIcon={
-                              menuOpen === false ? (
-                                <MoreHorizIcon
-                                  style={{ marginLeft: 14, color: "#76bc21" }}
-                                />
-                              ) : (
-                                <CloseIcon
-                                  style={{ marginLeft: 14, color: "#d1495b" }}
-                                />
-                              )
-                            }
-                            style={{ width: 36, height: 36 }}
-                            onClick={() => {
-                              handleMenuChange();
-                            }}
-                          />
+                              >
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                <span></span>
+                                {t("home.signUpButton")}
+                              </CustomAnimatedButton>
+                            </RouterLink>
+                          </>
                         )}
                       </Grid>
                     </Grid>
+                  </Paper>
+                </Grid>
+              )}
+
+            <Grid className={"cardSpace"}>
+              <Paper className={"paper"} elevation={2}>
+                <Grid
+                  container
+                  sx={{
+                    flexDirection: "column",
+                  }}
+                >
+                  <Grid>
+                    <Typography className={"cardHeader"}>
+                      {t("navigation.notifications")}
+                    </Typography>
                   </Grid>
-                  <Grid item style={{ marginTop: 5, textAlign: "center" }}>
-                    {devices[0] === undefined ||
-                    devices[0].CurrentState === "Undefined" ? (
-                      <div style={{ marginLeft: 90, marginTop: 34 }}>
+                  <Grid
+                    style={{
+                      marginTop: 5,
+                      textAlign: "center",
+                    }}
+                  >
+                    {notifications[0].CurrentState === "Undefined" ? (
+                      <div
+                        style={{
+                          marginLeft: 90,
+                          marginTop: 40,
+                        }}
+                      >
                         <RingLoader />
                       </div>
-                    ) : devices[0].CurrentState === "None" ? (
-                      <div style={{ marginTop: -8 }}>
-                        <PermDeviceInformation className={classes.customIcon} />
-                        <Typography className={classes.customTypo}>
-                          {t("home.noDevice")}
-                        </Typography>
-                      </div>
+                    ) : notifications[0].CurrentState !== "None" ? (
+                      <NotificationsCard notifications={notifications} />
                     ) : (
-                      <DevicesCard
-                        devices={devices}
-                        carouselIndex={carouselIndex}
-                        selectedDevice={selectedDevice}
-                        onDeviceChange={handleDeviceChange}
-                        activeMenu={menuOpen}
-                        updateSelectedNav={updateSelectedNav}
-                      />
+                      <>
+                        <NotificationsIcon className={"customIcon"} />
+                        <Typography className={"customTypo"}>
+                          {t("home.noNotifications")}
+                        </Typography>
+                      </>
                     )}
                   </Grid>
                 </Grid>
               </Paper>
             </Grid>
-          ) : null}
 
-          <FAQCard />
-          {countryCode === "USA" && (
-            <Grid item className={classes.cardSpace}>
-              <Paper className={classes.paper} elevation={2}>
-                <Grid container direction="column">
-                  <Grid item style={{ height: 36 }}>
-                    <Grid container direction="row">
-                      <Grid item xs={10}>
-                        <Typography className={classes.cardHeader}>
-                          {t("help.chatTitle")}
-                        </Typography>
+            {devices[0] !== undefined &&
+            devices[0].CurrentState !== "Undefined" &&
+            devices[0].CurrentState !== "None" &&
+            user?.installed ? (
+              <Grid className={"cardSpace"}>
+                <Paper className={"paper"} elevation={2}>
+                  <Grid
+                    container
+                    sx={{
+                      flexDirection: "column",
+                    }}
+                  >
+                    <Grid
+                      style={{
+                        height: 36,
+                      }}
+                    >
+                      <Grid
+                        container
+                        sx={{
+                          flexDirection: "row",
+                        }}
+                      >
+                        <Grid
+                          size={{
+                            xs: 10,
+                          }}
+                        >
+                          <Typography className={"cardHeader"}>
+                            {t("home.deviceInfo")}
+                          </Typography>
+                        </Grid>
+                        <Grid
+                          style={{
+                            marginTop: -3,
+                          }}
+                          size={{
+                            xs: 2,
+                          }}
+                        >
+                          {devices[0] === undefined ||
+                          devices[0].CurrentState === "Undefined" ||
+                          devices[0].CurrentState === "None" ? (
+                            <div></div>
+                          ) : (
+                            <CustomButton
+                              variant="contained"
+                              color="secondary"
+                              startIcon={
+                                menuOpen === false ? (
+                                  <MoreHorizIcon
+                                    style={{
+                                      marginLeft: 14,
+                                      color: "#76bc21",
+                                    }}
+                                  />
+                                ) : (
+                                  <CloseIcon
+                                    style={{
+                                      marginLeft: 14,
+                                      color: "#d1495b",
+                                    }}
+                                  />
+                                )
+                              }
+                              style={{
+                                width: 36,
+                                height: 36,
+                              }}
+                              onClick={() => {
+                                handleMenuChange();
+                              }}
+                            />
+                          )}
+                        </Grid>
                       </Grid>
                     </Grid>
+                    <Grid
+                      style={{
+                        marginTop: 5,
+                        textAlign: "center",
+                      }}
+                    >
+                      {devices[0] === undefined ||
+                      devices[0].CurrentState === "Undefined" ? (
+                        <div
+                          style={{
+                            marginLeft: 90,
+                            marginTop: 34,
+                          }}
+                        >
+                          <RingLoader />
+                        </div>
+                      ) : devices[0].CurrentState === "None" ? (
+                        <div
+                          style={{
+                            marginTop: -8,
+                          }}
+                        >
+                          <PermDeviceInformation className={"customIcon"} />
+                          <Typography className={"customTypo"}>
+                            {t("home.noDevice")}
+                          </Typography>
+                        </div>
+                      ) : (
+                        <DevicesCard
+                          devices={devices}
+                          carouselIndex={carouselIndex}
+                          selectedDevice={selectedDevice}
+                          onDeviceChange={handleDeviceChange}
+                          activeMenu={menuOpen}
+                          updateSelectedNav={updateSelectedNav}
+                        />
+                      )}
+                    </Grid>
                   </Grid>
-                  <Grid item style={{ marginTop: 5, textAlign: "center" }}>
-                    <QuestionAnswerOutlinedIcon
-                      className={classes.customIcon}
-                    />
-                    <Typography className={classes.chatTypography}>
-                      {t("help.chatMessage")}
-                    </Typography>
-                    <CustomHomeButton onClick={openChat}>
-                      {t("help.chatButton")}
-                    </CustomHomeButton>
+                </Paper>
+              </Grid>
+            ) : null}
+
+            <FAQCard />
+            {countryCode === "USA" && (
+              <Grid className={"cardSpace"}>
+                <Paper className={"paper"} elevation={2}>
+                  <Grid
+                    container
+                    sx={{
+                      flexDirection: "column",
+                    }}
+                  >
+                    <Grid
+                      style={{
+                        height: 36,
+                      }}
+                    >
+                      <Grid
+                        container
+                        sx={{
+                          flexDirection: "row",
+                        }}
+                      >
+                        <Grid
+                          size={{
+                            xs: 10,
+                          }}
+                        >
+                          <Typography className={"cardHeader"}>
+                            {t("help.chatTitle")}
+                          </Typography>
+                        </Grid>
+                      </Grid>
+                    </Grid>
+                    <Grid
+                      style={{
+                        marginTop: 5,
+                        textAlign: "center",
+                      }}
+                    >
+                      <QuestionAnswerOutlinedIcon className={"customIcon"} />
+                      <Typography className={"chatTypography"}>
+                        {t("help.chatMessage")}
+                      </Typography>
+                      <CustomHomeButton onClick={openChat}>
+                        {t("help.chatButton")}
+                      </CustomHomeButton>
+                    </Grid>
                   </Grid>
-                </Grid>
-              </Paper>
-            </Grid>
-          )}
-        </Grid>
-      </div>
+                </Paper>
+              </Grid>
+            )}
+          </Grid>
+        </div>
+      </StyledRoot>
     );
   }
 }
-
 function openChat() {
   window.Five9SocialWidget.addWidget(five9chatConfig);
   applyFive9WidgetClass();
   let fiveNineChatButton = document.getElementById("five9-maximize-button");
   fiveNineChatButton.click();
 }
-
 HomePage.propTypes = {
   appointments: PropTypes.array.isRequired,
   nextPayment: PropTypes.array.isRequired,
@@ -729,7 +901,6 @@ HomePage.propTypes = {
   loadStates: PropTypes.func,
   states: PropTypes.array.isRequired,
 };
-
 function mapStateToProps(state) {
   return {
     appointments: state.appointments,
@@ -743,7 +914,6 @@ function mapStateToProps(state) {
     accountHistory: state.accountHistory,
   };
 }
-
 const mapDispatchToProps = {
   loadAppointments,
   loadNextPayment,
@@ -755,5 +925,4 @@ const mapDispatchToProps = {
   loadStates,
   loadAccountHistory,
 };
-
 export default connect(mapStateToProps, mapDispatchToProps)(HomePage);

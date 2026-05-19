@@ -2,9 +2,7 @@ import React, { useState, useRef } from "react";
 import Webcam from "react-webcam";
 import PropTypes from "prop-types";
 import { useTranslation } from "react-i18next";
-
-import { useTheme } from "@mui/material/styles";
-import makeStyles from "@mui/styles/makeStyles";
+import { styled, useTheme } from "@mui/material/styles";
 import Grid from "@mui/material/Grid";
 import Button from "@mui/material/Button";
 import useMediaQuery from "@mui/material/useMediaQuery";
@@ -13,8 +11,7 @@ import PublishIcon from "@mui/icons-material/Publish";
 import { SaveLoader } from "@/_components";
 import { toast } from "react-toastify";
 import { jsPDF } from "jspdf";
-
-const useStyles = makeStyles((theme) => ({
+const componentStyles = theme => ({
   labelToBtn: {
     backgroundColor: "#1c355e",
     color: "#fff",
@@ -32,46 +29,70 @@ const useStyles = makeStyles((theme) => ({
     borderRadius: 4,
     "&:hover": {
       backgroundColor: "#132541",
-      boxShadow:
-        "0px 2px 4px -1px rgb(0 0 0 / 20%), 0px 4px 5px 0px rgb(0 0 0 / 14%), 0px 1px 10px 0px rgb(0 0 0 / 12%)",
-    },
+      boxShadow: "0px 2px 4px -1px rgb(0 0 0 / 20%), 0px 4px 5px 0px rgb(0 0 0 / 14%), 0px 1px 10px 0px rgb(0 0 0 / 12%)"
+    }
   },
   root: {
     flexGrow: 1,
-    [theme.breakpoints.up("sm")]: { width: "80vw", maxWidth: 800 },
-    [theme.breakpoints.down("sm")]: { maxWidth: 300 },
+    [theme.breakpoints.up("sm")]: {
+      width: "80vw",
+      maxWidth: 800
+    },
+    [theme.breakpoints.down("sm")]: {
+      maxWidth: 300
+    }
   },
   pdfContainer: {
-    [theme.breakpoints.up("sm")]: { width: "80vw", maxWidth: 800 },
-    [theme.breakpoints.down("sm")]: { width: "60vw", maxWidth: 300 },
+    [theme.breakpoints.up("sm")]: {
+      width: "80vw",
+      maxWidth: 800
+    },
+    [theme.breakpoints.down("sm")]: {
+      width: "60vw",
+      maxWidth: 300
+    }
   },
   customToolbar: {
-    backgroundColor: theme.palette.background.paper,
+    backgroundColor: theme.palette.background.paper
   },
   actionButton: {
     backgroundColor: "#76BC21",
     "&:hover": {
-      backgroundColor: "#edae49",
+      backgroundColor: "#edae49"
     },
     color: "white",
     marginTop: 5,
-    fontWeight: 600,
+    fontWeight: 600
   },
   tabButton: {
     [theme.breakpoints.up("sm")]: {
       paddingBottom: "20px",
-      paddingLeft: "20px",
+      paddingLeft: "20px"
     },
     [theme.breakpoints.down("sm")]: {
       padding: "10px",
-      textAlign: "center",
-    },
-  },
+      textAlign: "center"
+    }
+  }
+});
+const StyledRoot = styled("div")(({
+  theme
+}) => ({
+  display: "contents",
+  ...Object.entries(componentStyles(theme)).reduce((acc, [className, style]) => ({
+    ...acc,
+    [`& .${className}, &.${className}`]: style
+  }), {})
 }));
-
-const PhotoTake = ({ submitting, setImageData, imageData, uploadClick }) => {
-  const classes = useStyles();
-  const { t } = useTranslation();
+const PhotoTake = ({
+  submitting,
+  setImageData,
+  imageData,
+  uploadClick
+}) => {
+  const {
+    t
+  } = useTranslation();
   const webcamRef = useRef(null);
   const [imgSrc, setImgSrc] = useState(null);
   const [showWebcam, setShowWebcam] = useState(null);
@@ -80,9 +101,8 @@ const PhotoTake = ({ submitting, setImageData, imageData, uploadClick }) => {
   const videoConstraints = {
     width: 1280,
     height: 720,
-    facingMode: "user",
+    facingMode: "user"
   };
-
   const WebcamCapture = () => {
     const theme = useTheme();
     const isXtraSmall = useMediaQuery(theme.breakpoints.down("sm"));
@@ -117,7 +137,6 @@ const PhotoTake = ({ submitting, setImageData, imageData, uploadClick }) => {
         const imageSrc = webcamRef.current.getScreenshot();
         if (imageSrc) {
           setImgSrc(imageSrc);
-
           const base64 = imageSrc.split(",")[1];
           const byteCharacters = atob(base64);
           const byteNumbers = new Array(byteCharacters.length);
@@ -125,181 +144,130 @@ const PhotoTake = ({ submitting, setImageData, imageData, uploadClick }) => {
             byteNumbers[i] = byteCharacters.charCodeAt(i);
           }
           const byteArray = new Uint8Array(byteNumbers);
-          const blob = new Blob([byteArray], { type: "image/jpeg" });
-          const imageFile = new File([blob], "webcam_capture.jpg", {
-            type: "image/jpeg",
+          const blob = new Blob([byteArray], {
+            type: "image/jpeg"
           });
-
+          const imageFile = new File([blob], "webcam_capture.jpg", {
+            type: "image/jpeg"
+          });
           const img = new Image();
           img.src = imageSrc;
           img.onload = () => {
             const iWidth = img.width;
             const iHeight = img.height;
-
             const doc = new jsPDF("p", "px", "letter");
             const maxWidth = doc.internal.pageSize.getWidth();
             const maxHeight = doc.internal.pageSize.getHeight();
-
             const ratio = Math.min(maxWidth / iWidth, maxHeight / iHeight);
             const scaledWidth = iWidth * ratio;
             const scaledHeight = iHeight * ratio;
-
             doc.addImage(imageSrc, "JPEG", 0, 0, scaledWidth, scaledHeight);
-
             const pdfDataUri = doc.output("datauristring");
             const pdfBase64 = pdfDataUri.split(",")[1];
-
             setImageData({
-              imageFile: imageFile, // Ankit- the actual File object
-              imageSrc: imageSrc, // Ankit - data URI of the image
-              pdfBase64: pdfBase64, // Ankit -  base64 of the generated PDF
+              imageFile: imageFile,
+              // Ankit- the actual File object
+              imageSrc: imageSrc,
+              // Ankit - data URI of the image
+              pdfBase64: pdfBase64 // Ankit -  base64 of the generated PDF
             });
           };
         }
       }
     }, [webcamRef, imgSrc]);
-
     const handleClick = () => {
-      navigator.mediaDevices
-        .getUserMedia({ video: true })
-        .then(() => {
-          setShowWebcam(true);
-        })
-        .catch((err) => {
-          toast.error(t("documents.permissionDenied") + " " + err.message);
-        });
+      navigator.mediaDevices.getUserMedia({
+        video: true
+      }).then(() => {
+        setShowWebcam(true);
+      }).catch(err => {
+        toast.error(t("documents.permissionDenied") + " " + err.message);
+      });
     };
-
-    return (
+    return <StyledRoot>
       <>
-        {showWebcam && (
-          <Webcam
-            audio={false}
-            height={isXtraSmall ? 200 : 240}
-            ref={webcamRef}
-            screenshotFormat="image/jpeg"
-            width={isXtraSmall ? 300 : 320}
-            videoConstraints={videoConstraints}
-          />
-        )}
-        <Grid
-          container
-          item
-          style={{ paddingTop: 10, paddingBottom: 10 }}
-          justifyContent="center"
-        >
-          {showWebcam ? (
-            <Button
-              size="medium"
-              variant="contained"
-              sx={{ backgroundColor: "#1c355e" }}
-              color="primary"
-              onClick={capture}
-            >
+        {showWebcam && <Webcam audio={false} height={isXtraSmall ? 200 : 240} ref={webcamRef} screenshotFormat="image/jpeg" width={isXtraSmall ? 300 : 320} videoConstraints={videoConstraints} />}
+        <Grid container style={{
+          paddingTop: 10,
+          paddingBottom: 10
+        }} sx={{
+          justifyContent: "center"
+        }}>
+          {showWebcam ? <Button size="medium" variant="contained" sx={{
+            backgroundColor: "#1c355e"
+          }} color="primary" onClick={capture}>
               {t("documents.photoUpload")}
-            </Button>
-          ) : submitting === false ? (
-            <Button
-              size="medium"
-              variant="contained"
-              sx={{ backgroundColor: "#1c355e" }}
-              color="primary"
-              onClick={handleClick}
-            >
+            </Button> : submitting === false ? <Button size="medium" variant="contained" sx={{
+            backgroundColor: "#1c355e"
+          }} color="primary" onClick={handleClick}>
               {t("documents.photoUpload")}
-            </Button>
-          ) : (
-            <SaveLoader />
-          )}
+            </Button> : <SaveLoader />}
         </Grid>
       </>
-    );
+    
+    </StyledRoot>;
   };
-
-  return (
+  return <StyledRoot>
     <>
-      <div className={classes.root}>
-        <Grid
-          container
-          direction="row"
-          justifyContent="center"
-          alignItems="center"
-        >
-          <Grid item xs={12}>
-            {imageData ? (
-              <Grid item>
-                <img
-                  src={imageData.imageSrc}
-                  alt="Picture"
-                  style={{ height: "100%", width: "100%" }}
-                />
-              </Grid>
-            ) : (
-              <></>
-            )}
-            {imageData ? (
-              <Grid item>
-                <Grid
-                  container
-                  direction="row"
-                  justifyContent="center"
-                  style={{ paddingTop: 10 }}
-                >
-                  <Grid item className={classes.tabButton}>
-                    <Button
-                      disabled={submitting}
-                      size="medium"
-                      variant="contained"
-                      color="primary"
-                      onClick={() => setImageData(null)}
-                      startIcon={
-                        <RotateLeftIcon style={{ fontSize: "1.4em" }} />
-                      }
-                    >
+      <div className={"root"}>
+        <Grid container sx={{
+          flexDirection: "row",
+          justifyContent: "center",
+          alignItems: "center"
+        }}>
+          <Grid size={{
+            xs: 12
+          }}>
+            {imageData ? <Grid>
+                <img src={imageData.imageSrc} alt="Picture" style={{
+                height: "100%",
+                width: "100%"
+              }} />
+              </Grid> : <></>}
+            {imageData ? <Grid>
+                <Grid container style={{
+                paddingTop: 10
+              }} sx={{
+                flexDirection: "row",
+                justifyContent: "center"
+              }}>
+                  <Grid className={"tabButton"}>
+                    <Button disabled={submitting} size="medium" variant="contained" color="primary" onClick={() => setImageData(null)} startIcon={<RotateLeftIcon style={{
+                    fontSize: "1.4em"
+                  }} />}>
                       {t("documents.retake")}
                     </Button>
                   </Grid>
-                  <Grid item className={classes.tabButton}>
-                    {submitting === false ? (
-                      <Button
-                        // disabled={submitting}
-                        size="medium"
-                        variant="contained"
-                        color="primary"
-                        onClick={() => uploadClick("Photo")}
-                        startIcon={
-                          <PublishIcon style={{ fontSize: "1.4em" }} />
-                        }
-                      >
+                  <Grid className={"tabButton"}>
+                    {submitting === false ? <Button
+                  // disabled={submitting}
+                  size="medium" variant="contained" color="primary" onClick={() => uploadClick("Photo")} startIcon={<PublishIcon style={{
+                    fontSize: "1.4em"
+                  }} />}>
                         {t("documents.upload")}
-                      </Button>
-                    ) : (
-                      <SaveLoader />
-                    )}
+                      </Button> : <SaveLoader />}
                   </Grid>
                 </Grid>
-              </Grid>
-            ) : (
-              <>
-                <Grid container item justifyContent="center">
+              </Grid> : <>
+                <Grid container sx={{
+                justifyContent: "center"
+              }}>
                   <WebcamCapture />
                 </Grid>
-              </>
-            )}
+              </>}
           </Grid>
         </Grid>
       </div>
     </>
-  );
+  
+    </StyledRoot>;
 };
-
 PhotoTake.propTypes = {
   selectedUploadTypeID: PropTypes.number,
   selectedUploadName: PropTypes.string,
   uploadClick: PropTypes.func,
   imageData: PropTypes.object,
   setImageData: PropTypes.func,
-  submitting: PropTypes.bool,
+  submitting: PropTypes.bool
 };
-
 export default PhotoTake;

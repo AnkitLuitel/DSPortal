@@ -6,12 +6,10 @@ import PropTypes from "prop-types";
 import { connect } from "react-redux";
 import { useTranslation } from "react-i18next";
 import { langConversionHelper } from "@/_helpers";
-
 import { TimeLoader } from "@/_components";
 import { userLoginSuccess } from "../_redux/actions/accountActions";
 import { accountService } from "@/_services";
-
-import makeStyles from "@mui/styles/makeStyles";
+import { styled } from "@mui/material/styles";
 import Grid from "@mui/material/Grid";
 import TextField from "@mui/material/TextField";
 import Button from "@mui/material/Button";
@@ -21,54 +19,70 @@ import LockOutlinedIcon from "@mui/icons-material/LockOutlined";
 import Visibility from "@mui/icons-material/Visibility";
 import VisibilityOff from "@mui/icons-material/VisibilityOff";
 import PersonOutlineOutlinedIcon from "@mui/icons-material/PersonOutlineOutlined";
-
-const useStyles = makeStyles((theme) => ({
-  form: {
-    width: "100%",
-    marginTop: theme.spacing(1),
-  },
-  submit: { margin: theme.spacing(3, 0, 2) },
-  buttonIco: { width: 24, height: 24, marginRight: 10, marginTop: 7 },
-  inputIco: { opacity: 0.6, color: "#1c355e" },
+const LoginForm = styled("form")(({ theme }) => ({
+  width: "100%",
+  marginTop: theme.spacing(1),
 }));
-
+const SubmitButton = styled(Button)(({ theme }) => ({
+  margin: theme.spacing(3, 0, 2),
+  width: 240,
+  height: 50,
+}));
+const PersonIcon = styled(PersonOutlineOutlinedIcon)(() => ({
+  opacity: 0.6,
+  color: "#1c355e",
+}));
+const LockIcon = styled(LockOutlinedIcon)(() => ({
+  opacity: 0.6,
+  color: "#1c355e",
+}));
 function Login({ history, location, userLoginSuccess }) {
-  const classes = useStyles();
   const { t, i18n } = useTranslation();
   const [submitting, setSubmitting] = useState(false);
   const countryCode = sessionStorage.getItem("LSCountryCode");
   const [isPhone, setIsPhone] = useState(false);
   const [inputValue, setInputValue] = useState("");
-  const [values, setValues] = useState({ showPassword: false });
+  const [values, setValues] = useState({
+    showPassword: false,
+  });
   // let token =
   //   "aDlnUWhFdHJOYVZxdzAvVmFXRHNDTmpmck9EbW5SRzcycGlpcEk5cEJwME5FL1RVc0VnY0xFd0h4QmowVnpZbDNrUVpFR2Qyb1dVNFYzZ3hEdTc1Zm9kRlpFUzlmTVRP";
-  const { register, errors, handleSubmit, trigger, control } = useForm({
+  const {
+    register,
+    handleSubmit,
+    trigger,
+    control,
+    formState: { errors },
+  } = useForm({
     mode: "onChange",
     reValidateMode: "onChange",
   });
-
   const onSubmit = (data) => {
     setSubmitting(true);
     let phoneData = "";
     if (isPhone && data.email !== null) {
-      phoneData = (data.email = data.email.replace(/\D/g, ""));
+      phoneData = data.email = data.email.replace(/\D/g, "");
     } else {
       phoneData = data.email;
     }
     accountService
-      .login(phoneData, data.password, isPhone? isPhone : false)
+      .login(phoneData, data.password, isPhone ? isPhone : false)
       .then((user) => {
         userLoginSuccess();
         setSubmitting(false);
         let i18nextLocalStorage = localStorage.getItem("i18nextLng");
         if (user.languageID !== undefined) {
           i18n.changeLanguage(
-            langConversionHelper.findLanguageAbbrev(user.languageID)
+            langConversionHelper.findLanguageAbbrev(user.languageID),
           );
         } else if (i18nextLocalStorage === null) {
           i18n.changeLanguage(langConversionHelper.findLanguageAbbrev(1));
         }
-        const { from } = location.state || { from: { pathname: "/" } };
+        const { from } = location.state || {
+          from: {
+            pathname: "/",
+          },
+        };
         history.push(from);
       })
       .catch((error) => {
@@ -77,12 +91,14 @@ function Login({ history, location, userLoginSuccess }) {
       });
   };
   const handleClickShowPassword = () => {
-    setValues({ ...values, showPassword: !values.showPassword });
+    setValues({
+      ...values,
+      showPassword: !values.showPassword,
+    });
   };
   const handleMouseDownPassword = (event) => {
     event.preventDefault();
   };
-
   const handleInputChange = (event) => {
     let { value } = event.target;
     const hasAt = value.includes("@");
@@ -97,23 +113,18 @@ function Login({ history, location, userLoginSuccess }) {
     }
     if (countryCode === "USA" && isPhoneValue) {
       const numericValue = value.replace(/[^\d]/g, "");
-
       if (numericValue.length > 3 && numericValue.length <= 6) {
         value = `(${numericValue.slice(0, 3)}) ${numericValue.slice(3)}`;
       } else if (numericValue.length > 6) {
-        value = `(${numericValue.slice(0, 3)}) ${numericValue.slice(
-          3,
-          6
-        )}-${numericValue.slice(6, 10)}`;
+        value = `(${numericValue.slice(0, 3)}) ${numericValue.slice(3, 6)}-${numericValue.slice(6, 10)}`;
       }
     } else {
       value = value.replace(/[^a-zA-Z\d@.+_-]/g, "");
     }
     setInputValue(value);
   };
-
   return (
-    <form className={classes.form} onSubmit={handleSubmit(onSubmit)}>
+    <LoginForm onSubmit={handleSubmit(onSubmit)}>
       <Controller
         name="email"
         control={control}
@@ -121,7 +132,10 @@ function Login({ history, location, userLoginSuccess }) {
         rules={{
           required: {
             value: true,
-            message: countryCode === "USA"? t("account.phoneEmailRequired"): t("account.emailRequired"),
+            message:
+              countryCode === "USA"
+                ? t("account.phoneEmailRequired")
+                : t("account.emailRequired"),
           },
           // if (countryCode === "AU" || hasAt) {
           //   const isValidEmail = /^\S+@\S+\.\S+$/.test(cleanValue);
@@ -156,41 +170,49 @@ function Login({ history, location, userLoginSuccess }) {
             }
           },
         }}
-        render={(field) => (
-          <TextField
-            {...field}
-            data-cy="email"
-            variant="outlined"
-            margin="normal"
-            size="small"
-            fullWidth
-            id="email"
-            label={
-              countryCode === "USA"
-                ? t("account.phoneEmail")
-                : t("account.email")
-            }
-            name="email"
-            autoComplete="email"
-            error={!!errors.email}
-            helperText={errors.email ? errors.email.message : ""}
-            onChange={(e) => {
-              handleInputChange(e);
-              field?.onChange(e);
-              trigger("email");
-            }}
-            value={inputValue}
-            maxLength={10}
-            autoFocus
-            InputProps={{
-              startAdornment: (
-                <InputAdornment position="start">
-                  <PersonOutlineOutlinedIcon className={classes.inputIco} />
-                </InputAdornment>
-              ),
-            }}
-          />
-        )}
+        render={({ field: __fieldField }) => {
+          const field = {
+            ...__fieldField,
+            value: __fieldField.value ?? null,
+          };
+          return (
+            <TextField
+              {...field}
+              data-cy="email"
+              variant="outlined"
+              margin="normal"
+              size="small"
+              fullWidth
+              id="email"
+              label={
+                countryCode === "USA"
+                  ? t("account.phoneEmail")
+                  : t("account.email")
+              }
+              name="email"
+              autoComplete="email"
+              error={!!errors.email}
+              helperText={errors.email ? errors.email.message : ""}
+              onChange={(e) => {
+                handleInputChange(e);
+                field?.onChange(e);
+                trigger("email");
+              }}
+              value={inputValue}
+              maxLength={10}
+              autoFocus
+              slotProps={{
+                input: {
+                  startAdornment: (
+                    <InputAdornment position="start">
+                      <PersonIcon />
+                    </InputAdornment>
+                  ),
+                },
+              }}
+            />
+          );
+        }}
       />
 
       <TextField
@@ -206,39 +228,53 @@ function Login({ history, location, userLoginSuccess }) {
         type={values.showPassword ? "text" : "password"}
         error={!!errors.password}
         helperText={errors.password ? errors.password.message : ""}
-        inputRef={register({
-          required: { value: true, message: t("account.passwordRequired") },
-        })}
-        InputProps={{
-          startAdornment: (
-            <InputAdornment position="start">
-              <LockOutlinedIcon className={classes.inputIco} />
-            </InputAdornment>
-          ),
-          endAdornment: (
-            <InputAdornment position="end">
-              <IconButton
-                aria-label="toggle password visibility"
-                onClick={handleClickShowPassword}
-                onMouseDown={handleMouseDownPassword}
-                size="large"
-              >
-                {values.showPassword ? <Visibility /> : <VisibilityOff />}
-              </IconButton>
-            </InputAdornment>
-          ),
+        slotProps={{
+          input: {
+            startAdornment: (
+              <InputAdornment position="start">
+                <LockIcon />
+              </InputAdornment>
+            ),
+            endAdornment: (
+              <InputAdornment position="end">
+                <IconButton
+                  aria-label="toggle password visibility"
+                  onClick={handleClickShowPassword}
+                  onMouseDown={handleMouseDownPassword}
+                  size="large"
+                >
+                  {values.showPassword ? <Visibility /> : <VisibilityOff />}
+                </IconButton>
+              </InputAdornment>
+            ),
+          },
+          htmlInput: {
+            ...register("password", {
+              required: {
+                value: true,
+                message: t("account.passwordRequired"),
+              },
+            }),
+          },
         }}
       />
       <Grid
         container
-        alignItems="center"
-        justifyContent="flex-end"
-        style={{ paddingTop: 10 }}
+        style={{
+          paddingTop: 10,
+        }}
+        sx={{
+          alignItems: "center",
+          justifyContent: "flex-end",
+        }}
       >
         <RouterLink
           to="forgot-password"
           variant="body2"
-          style={{ color: "#76bc21", textDecoration: "none" }}
+          style={{
+            color: "#76bc21",
+            textDecoration: "none",
+          }}
           disabled={submitting}
           data-cy="forgotPassword"
         >
@@ -247,31 +283,39 @@ function Login({ history, location, userLoginSuccess }) {
       </Grid>
       <Grid
         container
-        alignItems="center"
-        justifyContent="center"
-        direction="column"
+        sx={{
+          alignItems: "center",
+          justifyContent: "center",
+          flexDirection: "column",
+        }}
       >
-        <Grid item>
+        <Grid>
           {submitting === false ? (
-            <Grid item>
-              <Grid item>
-                <Button
+            <Grid>
+              <Grid>
+                <SubmitButton
                   type="submit"
                   size="medium"
                   variant="contained"
                   color="primary"
-                  className={classes.submit}
                   disabled={submitting}
-                  style={{ width: 240, height: 50 }}
                   data-cy="signInButton"
                 >
                   {t("account.signInButton")}
-                </Button>
+                </SubmitButton>
               </Grid>
 
-              <Grid item style={{ textAlign: "center", margin: 25 }}>
+              <Grid
+                style={{
+                  textAlign: "center",
+                  margin: 25,
+                }}
+              >
                 <RouterLink
-                  style={{ color: "#6DA9B3", fontWeight: "bold" }}
+                  style={{
+                    color: "#6DA9B3",
+                    fontWeight: "bold",
+                  }}
                   to="/register"
                   data-cy="createAccountLink"
                 >
@@ -287,9 +331,8 @@ function Login({ history, location, userLoginSuccess }) {
                 >
                   Sign Now
                 </RouterLink>
-              </Grid>
-
-              <Grid item style={{ textAlign: "center", margin: 25 }}>
+               </Grid>
+               <Grid item style={{ textAlign: "center", margin: 25 }}>
                 <RouterLink
                   style={{ color: "#6DA9B3", fontWeight: "bold" }}
                   // to="/idupload"
@@ -298,9 +341,8 @@ function Login({ history, location, userLoginSuccess }) {
                 >
                   {t("account.idUpload")}
                 </RouterLink>
-              </Grid>
-
-              <Grid item style={{ textAlign: "center", margin: 25 }}>
+               </Grid>
+               <Grid item style={{ textAlign: "center", margin: 25 }}>
                 <RouterLink
                   style={{ color: "#6DA9B3", fontWeight: "bold" }}
                   to={`/autopay/${token}`}
@@ -308,43 +350,52 @@ function Login({ history, location, userLoginSuccess }) {
                 >
                   Auto Pay
                 </RouterLink>
-              </Grid> */}
+               </Grid> */}
             </Grid>
           ) : (
-            <div style={{ paddingTop: 20 }}>
+            <div
+              style={{
+                paddingTop: 20,
+              }}
+            >
               <TimeLoader />
             </div>
           )}
         </Grid>
-        <Grid item>
-          <div style={{ height: 162 }}></div>
+        <Grid>
+          <div
+            style={{
+              height: 162,
+            }}
+          ></div>
         </Grid>
         <Grid
           container
-          alignItems="center"
-          justifyContent="center"
-          direction="row"
-          style={{ paddingTop: 15, paddingBottom: 15 }}
+          style={{
+            paddingTop: 15,
+            paddingBottom: 15,
+          }}
+          sx={{
+            alignItems: "center",
+            justifyContent: "center",
+            flexDirection: "row",
+          }}
         ></Grid>
       </Grid>
-    </form>
+    </LoginForm>
   );
 }
-
 Login.propTypes = {
   history: PropTypes.object,
   location: PropTypes.object.isRequired,
   userLoginSuccess: PropTypes.func,
 };
-
 function mapStateToProps(state) {
   return {
     userLoginSuccess: state.userLoginSuccess,
   };
 }
-
 const mapDispatchToProps = {
   userLoginSuccess,
 };
-
 export default connect(mapStateToProps, mapDispatchToProps)(Login);

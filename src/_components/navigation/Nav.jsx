@@ -3,15 +3,10 @@ import { Link as RouterLink } from "react-router-dom";
 import PropTypes from "prop-types";
 import Cookies from "universal-cookie";
 import { useTranslation } from "react-i18next";
-
 import { accountService } from "@/_services";
 import { DrawerFooter, NavToolbar } from "@/_components";
 import { history } from "@/_helpers";
-
-import { useTheme } from "@mui/material/styles";
-
-import makeStyles from "@mui/styles/makeStyles";
-import withStyles from "@mui/styles/withStyles";
+import { styled, useTheme } from "@mui/material/styles";
 
 // Nav Imports
 import AppBar from "@mui/material/AppBar";
@@ -19,63 +14,74 @@ import List from "@mui/material/List";
 import ListItem from "@mui/material/ListItem";
 import ListItemIcon from "@mui/material/ListItemIcon";
 import Drawer from "@mui/material/Drawer";
-import Hidden from "@mui/material/Hidden";
+import Box from "@mui/material/Box";
 import Grid from "@mui/material/Grid";
 
 // Icon Imports
 import Dashboard from "@mui/icons-material/Dashboard";
-import InsertInvitationIcon from "@mui/icons-material/InsertInvitation";
-import CreditCard from "@mui/icons-material/CreditCard";
-import AssignmentOutlinedIcon from "@mui/icons-material/AssignmentOutlined";
 import PermDeviceInformation from "@mui/icons-material/PermDeviceInformation";
 import Help from "@mui/icons-material/Help";
 import ExitToAppOutlinedIcon from "@mui/icons-material/ExitToAppOutlined";
+import { styledSlots, resolveStyledSlots } from "../../_helpers/styledSlots";
+import LifeSaferLogo from "@/_images/LogoLimited.png";
+const StyledListItem = styled(ListItem)(({ theme }) =>
+  styledSlots(
+    resolveStyledSlots(
+      () => ({
+        root: {
+          color: "#6b7c96",
+          fontSize: 16,
+          fontWeight: 600,
+          minHeight: 45,
+          margin: 0,
+          "&:before, &:after": {
+            top: 1,
+            content: '" "',
+            height: 43,
+            position: "absolute",
+          },
+          "&:before": {
+            left: 0,
+            width: 8,
+          },
+          "&:after": {
+            left: 0,
+            height: 43,
+          },
+          "&:hover, &:focus": {
+            background: "initial",
+            color: "#1c355e",
+            "&:before": {
+              background: "#6b7c96",
+            },
+          },
+        },
+        selected: {
+          "&.Mui-selected": {
+            color: "#1c355e",
+            background: "initial",
+            "&:hover, &:focus": {
+              background: "initial",
+            },
+            "&:after": {
+              width: 8,
+              background: "#76bc21",
+            },
+          },
+        },
+      }),
+      theme,
+    ),
+  ),
+);
 
-const StyledListItem = withStyles(() => ({
-  root: {
-    color: "#6b7c96",
-    fontSize: 16,
-    fontWeight: 600,
-    minHeight: 45,
-    margin: 0,
-    "&:before, &:after": {
-      top: 1,
-      content: '" "',
-      height: 43,
-      position: "absolute",
-    },
-    "&:before": {
-      left: 0,
-      width: 8,
-    },
-    "&:after": {
-      left: 0,
-      height: 43,
-    },
-    "&:hover, &:focus": {
-      background: "initial",
-      color: "#1c355e",
-      "&:before": {
-        background: "#6b7c96",
-      },
-    },
-  },
-  selected: {
-    "&.Mui-selected": {
-      color: "#1c355e",
-      background: "initial",
-      "&:hover, &:focus": {
-        background: "initial",
-      },
-      "&:after": {
-        width: 8,
-        background: "#76bc21",
-      },
-    },
-  },
-}))(ListItem);
+const StyledLogo = styled("img")(() => ({
+  width: 168,
+  height: "auto",
+}));
+
 const drawerWidth = 240;
-const useStyles = makeStyles((theme) => ({
+const componentStyles = (theme) => ({
   drawer: {
     [theme.breakpoints.up("md")]: {
       width: drawerWidth,
@@ -89,7 +95,9 @@ const useStyles = makeStyles((theme) => ({
     },
   },
   menuButton: {
-    [theme.breakpoints.up("md")]: { display: "none" },
+    [theme.breakpoints.up("md")]: {
+      display: "none",
+    },
     [theme.breakpoints.up("sm")]: {
       marginRight: theme.spacing(2),
     },
@@ -99,8 +107,12 @@ const useStyles = makeStyles((theme) => ({
   },
   // Necessary for content to be below app bar
   toolbar: theme.mixins.toolbar,
-  drawerPaper: { width: drawerWidth },
-  badgeColor: { backgroundColor: "#d1495b" },
+  drawerPaper: {
+    width: drawerWidth,
+  },
+  badgeColor: {
+    backgroundColor: "#d1495b",
+  },
   logo: {
     [theme.breakpoints.up("sm")]: {
       width: 168,
@@ -115,18 +127,24 @@ const useStyles = makeStyles((theme) => ({
     flexGrow: 1,
     textAlign: "center",
   },
+});
+const StyledRoot = styled("div")(({ theme }) => ({
+  display: "contents",
+  ...Object.entries(componentStyles(theme)).reduce(
+    (acc, [className, style]) => ({
+      ...acc,
+      [`& .${className}, &.${className}`]: style,
+    }),
+    {},
+  ),
 }));
-
-function Nav({ unreadNotifications, selectedNav, updateSelected, ...props }) {
-  const countryCode = sessionStorage.getItem("LSCountryCode");
-  const classes = useStyles();
+function Nav({ selectedNav, updateSelected, ...props }) {
   const theme = useTheme();
   const { window } = props;
   const cookies = new Cookies();
   const user = cookies.get("lifesaferUser");
   const [mobileOpen, setMobileOpen] = useState(false);
   const { t } = useTranslation();
-
   const updateSelectedNav = (index) => {
     updateSelected(index);
   };
@@ -139,7 +157,6 @@ function Nav({ unreadNotifications, selectedNav, updateSelected, ...props }) {
     user.jwtToken.length < 20
   )
     return null;
-
   const ListItemsNew = (
     <>
       <StyledListItem
@@ -152,61 +169,14 @@ function Nav({ unreadNotifications, selectedNav, updateSelected, ...props }) {
           updateSelectedNav("/");
         }}
       >
-        <ListItemIcon style={{ color: "#1c355e" }}>
+        <ListItemIcon
+          style={{
+            color: "#1c355e",
+          }}
+        >
           <Dashboard />
         </ListItemIcon>
         {t("navigation.dashboard")}
-      </StyledListItem>
-      <StyledListItem
-        button
-        component={RouterLink}
-        to="/appointments"
-        selected={
-          selectedNav === "/appointments" ||
-          selectedNav === "/schedule" ||
-          selectedNav === "/cancel"
-        }
-        onClick={() => {
-          setMobileOpen(false);
-          updateSelectedNav("/appointments");
-        }}
-      >
-        <ListItemIcon style={{ color: "#1c355e" }}>
-          <InsertInvitationIcon />
-        </ListItemIcon>
-        {t("navigation.appointments")}
-      </StyledListItem>
-      {countryCode === "USA" && (
-        <StyledListItem
-          button
-          component={RouterLink}
-          to="/payments"
-          selected={selectedNav === "/payments"}
-          onClick={() => {
-            setMobileOpen(false);
-            updateSelectedNav("/payments");
-          }}
-        >
-          <ListItemIcon style={{ color: "#1c355e" }}>
-            <CreditCard />
-          </ListItemIcon>
-          {t("navigation.payments")}
-        </StyledListItem>
-      )}
-      <StyledListItem
-        button
-        component={RouterLink}
-        to="/documents"
-        selected={selectedNav === "/documents"}
-        onClick={() => {
-          setMobileOpen(false);
-          updateSelectedNav("/documents");
-        }}
-      >
-        <ListItemIcon style={{ color: "#1c355e" }}>
-          <AssignmentOutlinedIcon />
-        </ListItemIcon>
-        {t("navigation.documents")}
       </StyledListItem>
       <StyledListItem
         button
@@ -218,7 +188,11 @@ function Nav({ unreadNotifications, selectedNav, updateSelected, ...props }) {
           updateSelectedNav("/resources");
         }}
       >
-        <ListItemIcon style={{ color: "#1c355e" }}>
+        <ListItemIcon
+          style={{
+            color: "#1c355e",
+          }}
+        >
           <PermDeviceInformation />
         </ListItemIcon>
         {t("navigation.resources")}
@@ -233,7 +207,11 @@ function Nav({ unreadNotifications, selectedNav, updateSelected, ...props }) {
           updateSelectedNav("/help");
         }}
       >
-        <ListItemIcon style={{ color: "#1c355e" }}>
+        <ListItemIcon
+          style={{
+            color: "#1c355e",
+          }}
+        >
           <Help />
         </ListItemIcon>
         {t("navigation.help")}
@@ -245,42 +223,76 @@ function Nav({ unreadNotifications, selectedNav, updateSelected, ...props }) {
         selected={selectedNav === "/logOut"}
         onClick={accountService.logout}
       >
-        <ListItemIcon style={{ color: "#1c355e" }}>
+        <ListItemIcon
+          style={{
+            color: "#1c355e",
+          }}
+        >
           <ExitToAppOutlinedIcon />
         </ListItemIcon>
         {t("navigation.logOut")}
       </StyledListItem>
     </>
   );
-
   const handleDrawerToggle = () => {
     setMobileOpen(!mobileOpen);
   };
   const drawer = (
-    <Grid container direction="column" style={{ flexGrow: 1, minHeight: 420 }}>
-      <Grid item className={classes.toolbar} style={{ textAlign: "center" }}>
-        <img
-          className={classes.logo}
-          src={"./src/_images/LogoLimited.png"}
+    <Grid
+      container
+      style={{
+        flexGrow: 1,
+        minHeight: 420,
+      }}
+      sx={{
+        flexDirection: "column",
+      }}
+    >
+      <Grid
+        className={"toolbar"}
+        style={{
+          textAlign: "center",
+        }}
+      >
+        <StyledLogo
+          src={LifeSaferLogo}
           alt="LifeSafer"
-          style={{ marginTop: 15 }}
+          style={{
+            marginTop: 15,
+          }}
           onClick={() => {
             setMobileOpen(false);
             history.push("/");
           }}
         />
+        {/* <img
+          className={"logo"}
+          src={"./src/_images/LogoLimited.png"}
+          alt="LifeSafer"
+          style={{
+            marginTop: 15,
+          }}
+          onClick={() => {
+            setMobileOpen(false);
+            history.push("/");
+          }}
+        /> */}
       </Grid>
-      <Grid item>
+      <Grid>
         <List>{ListItemsNew}</List>
       </Grid>
-      <Grid item className={classes.drawerFooter}>
+      <Grid className={"drawerFooter"}>
         <Grid
           container
-          direction="column"
-          justifyContent="flex-end"
-          style={{ height: "100%" }}
+          style={{
+            height: "100%",
+          }}
+          sx={{
+            flexDirection: "column",
+            justifyContent: "flex-end",
+          }}
         >
-          <Grid item>
+          <Grid>
             <DrawerFooter />
           </Grid>
         </Grid>
@@ -289,62 +301,64 @@ function Nav({ unreadNotifications, selectedNav, updateSelected, ...props }) {
   );
   const container =
     window !== undefined ? () => window().document.body : undefined;
-
   const invisible = true;
-
   return (
-    <div>
-      <AppBar
-        position="fixed"
-        className={classes.appBar}
-        style={{ backgroundColor: "white" }}
-        elevation={2}
-      >
-        <NavToolbar
-          selectedNav={selectedNav}
-          unreadNotifications={unreadNotifications}
-          invisible={invisible}
-          handleDrawerToggle={handleDrawerToggle}
-          setMobileOpen={setMobileOpen}
-          updateSelectedNav={updateSelectedNav}
-        />
-      </AppBar>
-      <nav className={classes.drawer} aria-label="drawer pages">
-        <Hidden smUp implementation="css">
-          <Drawer
-            container={container}
-            variant="temporary"
-            anchor={theme.direction === "rtl" ? "right" : "left"}
-            open={mobileOpen}
-            onClose={handleDrawerToggle}
-            classes={{ paper: classes.drawerPaper }}
-            ModalProps={{
-              keepMounted: true, // Better performance on mobile devices
-            }}
-          >
-            {drawer}
-          </Drawer>
-        </Hidden>
-        <Hidden mdDown implementation="css">
-          <Drawer
-            classes={{ paper: classes.drawerPaper }}
-            variant="permanent"
-            open
-          >
-            {drawer}
-          </Drawer>
-        </Hidden>
-      </nav>
-    </div>
+    <StyledRoot>
+      <div>
+        <AppBar
+          position="fixed"
+          className={"appBar"}
+          style={{
+            backgroundColor: "white",
+          }}
+          elevation={2}
+        >
+          <NavToolbar
+            selectedNav={selectedNav}
+            invisible={invisible}
+            handleDrawerToggle={handleDrawerToggle}
+            setMobileOpen={setMobileOpen}
+            updateSelectedNav={updateSelectedNav}
+          />
+        </AppBar>
+        <nav className={"drawer"} aria-label="drawer pages">
+          <Box sx={{ display: { xs: "block", sm: "none" } }}>
+            <Drawer
+              container={container}
+              variant="temporary"
+              anchor={theme.direction === "rtl" ? "right" : "left"}
+              open={mobileOpen}
+              onClose={handleDrawerToggle}
+              classes={{
+                paper: "drawerPaper",
+              }}
+              ModalProps={{
+                keepMounted: true, // Better performance on mobile devices
+              }}
+            >
+              {drawer}
+            </Drawer>
+          </Box>
+          <Box sx={{ display: { xs: "none", md: "block" } }}>
+            <Drawer
+              classes={{
+                paper: "drawerPaper",
+              }}
+              variant="permanent"
+              open
+            >
+              {drawer}
+            </Drawer>
+          </Box>
+        </nav>
+      </div>
+    </StyledRoot>
   );
 }
-
 Nav.propTypes = {
-  unreadNotifications: PropTypes.number.isRequired,
   selectedNav: PropTypes.string,
   updateSelected: PropTypes.func.isRequired,
   window: PropTypes.object,
   documentNavVisible: PropTypes.bool,
 };
-
 export { Nav };

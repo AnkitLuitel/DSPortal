@@ -1,8 +1,10 @@
 import React, { useState, useEffect } from "react";
+import { styled } from "@mui/material/styles";
 import PropTypes from "prop-types";
-import { Button, TextField, Grid } from "@mui/material";
+import { Button } from "@mui/material";
+import TextField from "@mui/material/TextField";
+import Grid from "@mui/material/Grid";
 import HomeIcon from "@mui/icons-material/Home";
-import makeStyles from "@mui/styles/makeStyles";
 import { useTranslation } from "react-i18next";
 import { useForm, Controller } from "react-hook-form";
 // import { usePlacesWidget } from "react-google-autocomplete";
@@ -10,17 +12,36 @@ import { TimeLoader } from "../_components/loaders/TimeLoader";
 import Autocomplete from "@mui/material/Autocomplete";
 import GooglePlaceAutocomplete from "../_components/GooglePlaceAutocomplete";
 import { utilities } from "@/_helpers";
-
-const useStyles = makeStyles((theme) => ({
+const componentStyles = (theme) => ({
   form: {
     width: "100%",
     marginTop: theme.spacing(1),
   },
-  submit: { margin: theme.spacing(3, 0, 2) },
-  buttonIco: { width: 24, height: 24, marginRight: 10, marginTop: 7 },
-  inputIco: { opacity: 0.6, color: "#1c355e", paddingRight: "5px" },
+  submit: {
+    margin: theme.spacing(3, 0, 2),
+  },
+  buttonIco: {
+    width: 24,
+    height: 24,
+    marginRight: 10,
+    marginTop: 7,
+  },
+  inputIco: {
+    opacity: 0.6,
+    color: "#1c355e",
+    paddingRight: "5px",
+  },
+});
+const StyledRoot = styled("div")(({ theme }) => ({
+  display: "contents",
+  ...Object.entries(componentStyles(theme)).reduce(
+    (acc, [className, style]) => ({
+      ...acc,
+      [`& .${className}, &.${className}`]: style,
+    }),
+    {},
+  ),
 }));
-
 const Address = ({ handleNext, UpdateUserInfo, setRegionId, countries }) => {
   const [showSpinner, setShowSpinner] = useState(false);
   // const [address1, setAddress1] = useState("");
@@ -119,37 +140,59 @@ const Address = ({ handleNext, UpdateUserInfo, setRegionId, countries }) => {
     const addressComponents = utilities.normalizeAddressComponents(
       data.address_components,
     );
-
-
     let address = addressComponents.reduce((pre, cur) => {
       if (cur.types.indexOf("postal_code") !== -1) {
-        return { ...pre, zip: cur.long_name };
+        return {
+          ...pre,
+          zip: cur.long_name,
+        };
       }
       if (cur.types.indexOf("country") !== -1) {
-        return { ...pre, country: cur.long_name };
+        return {
+          ...pre,
+          country: cur.long_name,
+        };
       }
       if (cur.types.indexOf("administrative_area_level_1") !== -1) {
-        return { ...pre, state: cur.long_name, stateShort: cur.short_name };
+        return {
+          ...pre,
+          state: cur.long_name,
+          stateShort: cur.short_name,
+        };
       }
       if (cur.types.indexOf("administrative_area_level_2") !== -1) {
-        return { ...pre, county: cur.long_name };
+        return {
+          ...pre,
+          county: cur.long_name,
+        };
       }
       if (cur.types.indexOf("locality") !== -1) {
-        return { ...pre, city: cur.long_name };
+        return {
+          ...pre,
+          city: cur.long_name,
+        };
       }
       if (cur.types.indexOf("neighborhood") !== -1) {
-        return { ...pre, city: cur.long_name };
+        return {
+          ...pre,
+          city: cur.long_name,
+        };
       }
       if (cur.types.indexOf("street_number") !== -1) {
-        return { ...pre, address: cur.long_name };
+        return {
+          ...pre,
+          address: cur.long_name,
+        };
       }
       if (cur.types.indexOf("route") !== -1) {
-        return { ...pre, street: cur.long_name };
+        return {
+          ...pre,
+          street: cur.long_name,
+        };
       }
       return pre;
     }, {});
     const streetAddress = data.formatted_address.split(",")[0];
-
     if (address.county === undefined) address.county = address.city;
     // setAddress1(streetAddress);
     setValue("address1", streetAddress);
@@ -162,9 +205,7 @@ const Address = ({ handleNext, UpdateUserInfo, setRegionId, countries }) => {
     }
     setValue(
       "cityCountyState",
-      `${address?.city ? address?.city + ", " : ""}${
-        address?.county ? address?.county + ", " : ""
-      }${address?.state || ""}`,
+      `${address?.city ? address?.city + ", " : ""}${address?.county ? address?.county + ", " : ""}${address?.state || ""}`,
     );
     setCity(address.city);
     setCounty(address.county);
@@ -178,13 +219,13 @@ const Address = ({ handleNext, UpdateUserInfo, setRegionId, countries }) => {
   const [disableInputs, setDisableInputs] = useState(false);
   const {
     register,
-    errors,
     handleSubmit,
     setValue,
     trigger,
     control,
     setError,
     watch,
+    formState: { errors },
   } = useForm({
     mode: "onChange",
     reValidateMode: "onChange",
@@ -193,7 +234,6 @@ const Address = ({ handleNext, UpdateUserInfo, setRegionId, countries }) => {
     },
   });
   const { t } = useTranslation();
-  const classes = useStyles();
   const address1Value = watch("address1");
   const selectedCountryCode = selectedCountry?.code || countryCode;
   const usesZipTerminology = selectedCountryCode === "USA";
@@ -206,25 +246,20 @@ const Address = ({ handleNext, UpdateUserInfo, setRegionId, countries }) => {
   const zipInvalidMessage = usesZipTerminology
     ? t("profile.zipInvalid")
     : t("profile.ausZipInvalid");
-
   useEffect(() => {
     if (countryCode !== "USA") {
       // setGoogleValid(false);
       // setAddress1("");
     }
   }, []);
-
   const validateZip = (value) => {
     const zipValue = value?.trim();
-
     if (!zipValue) {
       return true;
     }
-
     if (selectedCountryCode === "USA" && /^[0-9]{5}$/.test(zipValue)) {
       return true;
     }
-
     if (
       (selectedCountryCode === "AU" ||
         selectedCountryCode === "AUS" ||
@@ -233,18 +268,17 @@ const Address = ({ handleNext, UpdateUserInfo, setRegionId, countries }) => {
     ) {
       return true;
     }
-
     if (selectedCountryCode === "KOR" && /^[0-9]{5}$/.test(zipValue)) {
       return true;
     }
-
-    if (selectedCountryCode === "EU" && /^[a-zA-Z0-9\s-]{1,10}$/.test(zipValue)) {
+    if (
+      selectedCountryCode === "EU" &&
+      /^[a-zA-Z0-9\s-]{1,10}$/.test(zipValue)
+    ) {
       return true;
     }
-
     return zipInvalidMessage;
   };
-
   const validateCityCountyState = (value) => {
     if (value) {
       const parts = value?.split(",");
@@ -254,24 +288,22 @@ const Address = ({ handleNext, UpdateUserInfo, setRegionId, countries }) => {
       if (city && county && state) {
         return true;
       } else if (!city && !county && !state) {
-        return t('profile.stateCityCountyRequired');
+        return t("profile.stateCityCountyRequired");
       } else if (!city || !county || !state) {
         const missingFields = [];
-
         if (!city) missingFields.push("City");
         if (!county) missingFields.push("County");
-        if (!state) missingFields.push(countryCode==="EU" ? "Province" : "State");
+        if (!state)
+          missingFields.push(countryCode === "EU" ? "Province" : "State");
         const isRequiredMessage = missingFields.length
           ? `${missingFields.join(", ")} is required`
           : "";
-
-        return t('profile.addressRequired',{
-          addressRequired:isRequiredMessage
+        return t("profile.addressRequired", {
+          addressRequired: isRequiredMessage,
         });
       }
     }
   };
-
   const submitAddress = (data) => {
     const address1 = address1?.trim();
     const homeAddress1 = data.address1?.trim();
@@ -308,70 +340,80 @@ const Address = ({ handleNext, UpdateUserInfo, setRegionId, countries }) => {
     //   setAddrLine1ErrorMessage("Required");
     // }
   };
-
   return (
-    <form className={classes.form} onSubmit={handleSubmit(submitAddress)}>
-      {countryCode !== "USA" ? (
-        <Controller
-          name="country"
-          render={(props) => (
-            <Autocomplete
-              {...props}
-              id="country"
-              options={countries?.filter((x) => x?.description !== "Canada")}
-              getOptionLabel={(option) => option?.description || ""}
-              isOptionEqualToValue={(option, value) => {
-                return value?.code == option?.code;
-              }}
-              disabled={disableInputs}
-              onChange={(_, data) => {
-                // console.log(data);
-                props.onChange(data);
-                setValue("address1", "");
-                setValue("cityCountyState", "");
-                setCity("");
-                setCounty("");
-                seStateShortName("");
-                setSelectedCountry(data);
-                if (data === null) {
-                  setRegionId();
-                  // setDisableCountryInput(true);
-                } else {
-                  // setDisableCountryInput(false);
-                  setRegionId(data.regionId);
-                  // setGoogleCountryCode(data.code?.toLowerCase() || "us");
-                }
-              }}
-              renderInput={(params) => (
-                <TextField
-                  {...params}
-                  label={t("profile.country")}
-                  size="small"
-                  margin="normal"
-                  fullWidth
-                  variant="outlined"
-                  error={!!errors.country}
-                  helperText={errors.country ? errors.country.message : ""}
-                  InputLabelProps={{
-                    shrink: true,
+    <StyledRoot>
+      <form className={"form"} onSubmit={handleSubmit(submitAddress)}>
+        {countryCode !== "USA" ? (
+          <Controller
+            name="country"
+            render={({ field: __propsField }) => {
+              const props = {
+                ...__propsField,
+                value: __propsField.value ?? null,
+              };
+              return (
+                <Autocomplete
+                  {...props}
+                  id="country"
+                  options={countries?.filter(
+                    (x) => x?.description !== "Canada",
+                  )}
+                  getOptionLabel={(option) => option?.description || ""}
+                  isOptionEqualToValue={(option, value) => {
+                    return value?.code == option?.code;
                   }}
+                  disabled={disableInputs}
+                  onChange={(_, data) => {
+                    // console.log(data);
+                    props.onChange(data);
+                    setValue("address1", "");
+                    setValue("cityCountyState", "");
+                    setCity("");
+                    setCounty("");
+                    seStateShortName("");
+                    setSelectedCountry(data);
+                    if (data === null) {
+                      setRegionId();
+                      // setDisableCountryInput(true);
+                    } else {
+                      // setDisableCountryInput(false);
+                      setRegionId(data.regionId);
+                      // setGoogleCountryCode(data.code?.toLowerCase() || "us");
+                    }
+                  }}
+                  renderInput={(params) => (
+                    <TextField
+                      {...params}
+                      label={t("profile.country")}
+                      size="small"
+                      margin="normal"
+                      fullWidth
+                      variant="outlined"
+                      error={!!errors.country}
+                      helperText={errors.country ? errors.country.message : ""}
+                      slotProps={{
+                        inputLabel: {
+                          shrink: true,
+                        },
+                      }}
+                    />
+                  )}
                 />
-              )}
-            />
-          )}
-          control={control}
-          rules={{
-            required: {
-              value: true,
-              message: t("profile.countryRequired"),
-            },
-          }}
-        />
-      ) : (
-        <></>
-      )}
+              );
+            }}
+            control={control}
+            rules={{
+              required: {
+                value: true,
+                message: t("profile.countryRequired"),
+              },
+            }}
+          />
+        ) : (
+          <></>
+        )}
 
-      {/* <TextField
+        {/* <TextField
         variant="outlined"
         margin="normal"
         size="small"
@@ -413,123 +455,160 @@ const Address = ({ handleNext, UpdateUserInfo, setRegionId, countries }) => {
           materialRef.current = ref;
         }}
         InputProps={{
-          startAdornment: <HomeIcon className={classes.inputIco} />,
+          startAdornment: <HomeIcon className={"inputIco"} />,
         }}
-      /> */}
+       /> */}
 
-      <GooglePlaceAutocomplete
-        name="address1"
-        control={control}
-        label={t("registration.homeAddressLine1")}
-        startIcon={HomeIcon}
-        countryCodes={selectedCountry ? selectedCountry?.code : (countryCode==="USA" ? "US" : countryCode)}
-        onPlaceSelected={updateInputBoxes}
-        // defaultValue={getValues("homeAddr1") || profile[0]?.HomeAddr1}
-        // value={address1}
-        value={address1Value || ""}
-        errors={errors}
-        rules={{
-          required: {
-            value: true,
-            message: t("registration.addressRequired"),
-          },
-        }}
-        onChange={(value) =>
-          setValue("address1", value, {
-            shouldDirty: true,
-            shouldValidate: true,
-          })
-        }
+        <GooglePlaceAutocomplete
+          name="address1"
+          control={control}
+          label={t("registration.homeAddressLine1")}
+          startIcon={HomeIcon}
+          countryCodes={
+            selectedCountry
+              ? selectedCountry?.code
+              : countryCode === "USA"
+                ? "US"
+                : countryCode
+          }
+          onPlaceSelected={updateInputBoxes}
+          // defaultValue={getValues("homeAddr1") || profile[0]?.HomeAddr1}
+          // value={address1}
+          value={address1Value || ""}
+          errors={errors}
+          rules={{
+            required: {
+              value: true,
+              message: t("registration.addressRequired"),
+            },
+          }}
+          onChange={(value) =>
+            setValue("address1", value, {
+              shouldDirty: true,
+              shouldValidate: true,
+            })
+          }
 
-        // required={true}
-      />
+          // required={true}
+        />
 
-      <TextField
-        variant="outlined"
-        margin="normal"
-        size="small"
-        fullWidth
-        disabled={disableInputs}
-        label={t("registration.homeAddressLine2")}
-        name="address2"
-        inputRef={register({})}
-        InputProps={{
-          startAdornment: <HomeIcon className={classes.inputIco} />,
-        }}
-      />
+        <TextField
+          variant="outlined"
+          margin="normal"
+          size="small"
+          fullWidth
+          disabled={disableInputs}
+          label={t("registration.homeAddressLine2")}
+          name="address2"
+          slotProps={{
+            input: {
+              startAdornment: <HomeIcon className={"inputIco"} />,
+            },
+            htmlInput: {
+              ...register("address2", {}),
+            },
+          }}
+        />
 
-      <TextField
-        variant="outlined"
-        margin="normal"
-        size="small"
-        fullWidth
-        required
-        label={t("registration.homeCityCountyState")}
-        name="cityCountyState"
-        placeholder={t("registration.homeCityCountyStatePlaceHolder")}
-        error={!!errors.cityCountyState}
-        helperText={
-          errors.cityCountyState ? errors.cityCountyState.message : ""
-        }
-        inputRef={register({
-          required: { value: true, message: t("profile.stateCityCountyRequired") },
-          validate: validateCityCountyState,
-        })}
-        InputProps={{
-          startAdornment: <HomeIcon className={classes.inputIco} />,
-          readOnly: true,
-          className: "Mui-disabled",
-        }}
-      />
-      <TextField
-        variant="outlined"
-        margin="normal"
-        size="small"
-        fullWidth
-        // required
-        label={zipLabel}
-        name="zip"
-        disabled={disableInputs}
-        error={!!errors.zip}
-        helperText={errors.zip ? errors.zip.message : ""}
-        inputRef={register({
-          required: {
-            value: true,
-            message: zipRequiredMessage,
-          },
-          validate: validateZip,
-        })}
-        InputProps={{
-          startAdornment: <HomeIcon className={classes.inputIco} />,
-        }}
-      />
-      <Grid
-        container
-        direction="column"
-        alignContent="center"
-        alignItems="center"
-      >
-        {showSpinner ? (
-          <Grid item style={{ padding: 15, margin: 15 }}>
-            <TimeLoader />
-          </Grid>
-        ) : (
-          <Grid item style={{ paddingTop: 10, marginTop: 10,marginLeft: "-20px" }}>
-            <Button
-              variant="contained"
-              color="primary"
-              type="submit"
-              style={{ width: 240, height: 50 }}
+        <TextField
+          variant="outlined"
+          margin="normal"
+          size="small"
+          fullWidth
+          required
+          label={t("registration.homeCityCountyState")}
+          name="cityCountyState"
+          placeholder={t("registration.homeCityCountyStatePlaceHolder")}
+          error={!!errors.cityCountyState}
+          helperText={
+            errors.cityCountyState ? errors.cityCountyState.message : ""
+          }
+          slotProps={{
+            input: {
+              startAdornment: <HomeIcon className={"inputIco"} />,
+              readOnly: true,
+              className: "Mui-disabled",
+            },
+            htmlInput: {
+              ...register("cityCountyState", {
+                required: {
+                  value: true,
+                  message: t("profile.stateCityCountyRequired"),
+                },
+                validate: validateCityCountyState,
+              }),
+            },
+          }}
+        />
+        <TextField
+          variant="outlined"
+          margin="normal"
+          size="small"
+          fullWidth
+          // required
+          label={zipLabel}
+          name="zip"
+          disabled={disableInputs}
+          error={!!errors.zip}
+          helperText={errors.zip ? errors.zip.message : ""}
+          slotProps={{
+            input: {
+              startAdornment: <HomeIcon className={"inputIco"} />,
+            },
+            htmlInput: {
+              ...register("zip", {
+                required: {
+                  value: true,
+                  message: zipRequiredMessage,
+                },
+                validate: validateZip,
+              }),
+            },
+          }}
+        />
+        <Grid
+          container
+          sx={{
+            flexDirection: "column",
+            alignContent: "center",
+            alignItems: "center",
+          }}
+        >
+          {showSpinner ? (
+            <Grid
+              style={{
+                padding: 15,
+                margin: 15,
+              }}
             >
-              {t("registration.continueFromAddress")}
-            </Button>
-          </Grid>
-        )}
-      </Grid>
-    </form>
+              <TimeLoader />
+            </Grid>
+          ) : (
+            <Grid
+              style={{
+                paddingTop: 10,
+                marginTop: 10,
+                marginLeft: "-20px",
+              }}
+            >
+              <Button
+                variant="contained"
+                color="primary"
+                type="submit"
+                style={{
+                  width: 240,
+                  height: 50,
+                }}
+              >
+                {t("registration.continueFromAddress")}
+              </Button>
+            </Grid>
+          )}
+        </Grid>
+      </form>
+    </StyledRoot>
   );
 };
-
 Address.propTypes = {
   userInfo: PropTypes.object,
   UpdateUserInfo: PropTypes.func,
@@ -538,5 +617,4 @@ Address.propTypes = {
   setRegionId: PropTypes.func,
   onChange: PropTypes.func,
 };
-
 export default Address;
